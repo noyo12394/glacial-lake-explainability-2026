@@ -4,8 +4,8 @@
     "sha256": "781c083e4768d6e40cd84755aa8373e00f6f9953952550a630bd2b482d803e54"
   },
   "README.md": {
-    "bytes": 9729,
-    "sha256": "4436fcec669a1ce666ea51969343c28952c637b9f0f345f1dc372665173b4e00"
+    "bytes": 9808,
+    "sha256": "4a69ebf9d2d0551c294d303c048b7958b11e9b8bf84edf6ca440c75430f048a1"
   },
   "START_HERE_DEC8_REPAIR.txt": {
     "bytes": 883,
@@ -394,6 +394,10 @@
   "report/figures/two_checks.pdf": {
     "bytes": 21928,
     "sha256": "88ea5d88d860214609e5010d87f8b888a43c90038c978ec2aecf1a79814457f1"
+  },
+  "report/finalreflections.pdf": {
+    "bytes": 35986,
+    "sha256": "8904b71ea1d4142c5356884d68e496e2de6db88625e602d32ebc872bbc5b4de2"
   },
   "report/main.pdf": {
     "bytes": 170185,

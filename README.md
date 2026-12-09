@@ -4,6 +4,8 @@ Reconciled Explainable AI project package for Ojaswi Joshi and Noyonica Chatterj
 
 Start with the eight-page `report/main.pdf`, revised with a GLOF background schematic, a data-to-decision pipeline, an accuracy-versus-fidelity count diagram, and a source/period/unit table. The `report/revision_notes.txt` file records the recovered feedback and corresponding changes. Editable conference-format source is `report/main.tex`; keep its `tables/` and `figures/` folders alongside it. The report is a working draft for team review.
 
+The [project reflection](report/finalreflections.pdf) accompanies the report.
+
 ## Problem statement
 
 For hydrology and flood researchers deciding which glacial lake to inspect, can a contrastive explanation make a Random Forest review flag understandable without losing fidelity to that model? Test short surrogate rules, input-shuffling reliance, and real observed comparison lakes. Distinguish model behavior from current physical hazard, and examine whether the explanation holds across locations, size restrictions, and constructed climate-input shifts.
