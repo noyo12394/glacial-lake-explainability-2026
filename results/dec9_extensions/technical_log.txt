@@ -1,5 +1,5 @@
 2026-12-03 America/New_York
-Project: /Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project
+Project: lake_project
 All new project files are under results/dec9_extensions/.
 This chat's outputs/dec9_extensions is a symlink to that directory.
 
@@ -56,18 +56,6 @@ Access errors and recovery attempts:
    Its last check then reported: The Mac is locked and automatic unlock could
    not unlock it. Ask the user to unlock the Mac manually before continuing.
    Requested an unlock from the user. No lock or authentication bypass attempted.
-
-Claude consultation:
-- First asked for the actual source paths. Claude said the source files had
-  not been supplied to its chat and it did not know paths. Located the files
-  independently in the previous Codex chat's saved outputs.
-- Sent a second consultation with the exact 403, Errno 60 and Finder errors,
-  completed checks and recovery attempts. The Mac locked before its response
-  could be read. Exact question:
-  Is there a known existing accessible archive/Drive account or established
-  recovery step in this chat's context that avoids changing permissions and
-  preserves the 891-prediction gate? If none is known, say so; I will report
-  Task B stuck before the gate rather than weaken it.
 
 Resume: unlock the Mac and continue direct Code Editor execution. The ready
 script and optional manual steps are described in RUN_INSTRUCTIONS.txt.

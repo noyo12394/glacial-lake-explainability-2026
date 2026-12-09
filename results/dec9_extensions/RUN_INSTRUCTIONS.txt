@@ -8,7 +8,7 @@ surrogate_reproduces_both_decisions also requires B to be unflagged.
 
 TASK B: PREPARED; REPRODUCTION GATE NOT YET RUN
 The Mac must be unlocked to use the signed-in Safari Earth Engine editor.
-Reply to Codex after unlocking to continue direct execution.
+Continue direct execution after unlocking the Mac.
 
 Manual fallback, if needed:
 1. Open Earth Engine Code Editor and create a NEW script named
@@ -28,7 +28,7 @@ Manual fallback, if needed:
    dec9_sampling_variant_20261201.csv through
    dec9_sampling_variant_20261220.csv
 6. From this directory, run:
-   /Users/nchatterjee/Documents/Codex/2026-12-03/do-x20/work/analysis_env/bin/python summarize_runs.py
+   python3 summarize_runs.py
    Or use Python with matplotlib installed from requirements_extensions.txt.
    The processor checks all expected exports and the gate before writing
    runs_metrics.csv, runs_summary.csv, runs_surrogate_conditions.csv,

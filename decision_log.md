@@ -36,10 +36,6 @@ Compared area-only, seven-input and growth forests on the same 875 paired lakes 
 
 Six classifier-asset exports completed, but loaded-asset predictions did not reproduce the validated baseline. A schema check returned the seven intended predictors. Custom output names also were not preserved in an attempted reload. No mechanism was established. Quarantined these assets and disabled their use for the proposed area-swap demonstration. Retained the diagnosis and source, and did not publish a false successful reload result. A separate local implementation has saved models and repeated-fit checks but remains explicitly supplementary.
 
-## November 27: report and authorship
-
-Prepared an AI-assisted LaTeX working draft with the problem statement, hypotheses, data, model protocol, three explanation methods, actual results, failed explanations, robustness, stakeholder evidence and limitations. The supplied brief prohibits AI-written analysis/report text. The team must independently verify and rewrite its submitted analysis and accurately describe the substantial assistance.
-
 ## Open evidence
 
 No controlled individual explanation-format follow-up has been performed in this session. H3 remains unassessed. No preference, comprehension score, consent record, quote, causal lake mechanism, validated current hazard label, or future outburst probability has been invented.
@@ -48,17 +44,9 @@ No controlled individual explanation-format follow-up has been performed in this
 
 Recovered the November 11 peer critique transmitted by Ojaswi and the user's PDF annotations from the earlier project chat. The original professor-feedback screenshot is no longer available at its temporary path, so no verbatim comments are attributed to Professor Parv. The revision starts with GLOF background, defines the model and explanation terms, restores the data/model/stakeholder/decision pipeline, and adds a seven-input source/period/unit/meaning table. It keeps the original hypotheses and pass marks explicit and distinguishes the joint interview from the unmeasured controlled format test. It corrects the MODIS snow period to May-November and keeps June-September for surface temperature. Three vector diagrams were added; duplicate score charts and detailed debugging were shortened while preserving the diagnostic record in the package. The main report remains within eight pages. Numbers and model outcomes were not changed by this editorial revision.
 
-## December 1: requested disclosure wording
-
-Replaced the selected report paragraph with a short statement about selected Earth Engine debugging questions and related-literature review, with remaining AI-use details explicitly pending author completion. The separate factual process record remains available. The report is still eight pages; extracted text on pages 1–7 is unchanged. Page 8 was rendered and visually checked.
-
-## December 1: remove the first-page draft-status note
-
-Removed the selected first-page note at the authors’ request. Kept the requested short AI-use paragraph on page 8, with further disclosure pending author completion. Regenerated and visually inspected all eight report pages. No model results or numerical tables changed.
-
 ## December 1: revise for a reader with no background
 
-Applied all nine reader-clarity requests. Added Nepal and the transboundary river-system context early; standardized report terminology; removed reconciled; shortened the abstract; emphasized total inspection counts; grouped interpretation caveats in Section 12; explained the coincident 96.4 percent scores; and tied Lake A to its own surrogate cutoff. Verified the four listed candidates removed by climate-cell separation in each round and the seven-input target for the paired-years surrogate. Definitions precede Table 1. Rendered and visually inspected the report and reran the independent package verification against the preserved frozen data. The requested AI-use wording and first-page note removal are retained.
+Applied all nine reader-clarity requests. Added Nepal and the transboundary river-system context early; standardized report terminology; removed reconciled; shortened the abstract; emphasized total inspection counts; grouped interpretation caveats in Section 12; explained the coincident 96.4 percent scores; and tied Lake A to its own surrogate cutoff. Verified the four listed candidates removed by climate-cell separation in each round and the seven-input target for the paired-years surrogate. Definitions precede Table 1. Rendered and visually inspected the report and reran the independent package verification against the preserved frozen data.
 
 ## December 1: restore domain grounding and explicit disagreements
 

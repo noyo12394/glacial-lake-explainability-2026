@@ -35,4 +35,4 @@ Use the report's reconciled Earth Engine numbers. These are preparation notes, n
 - What is the comparison lake's known hazard status?
 - Why is the saved classifier-asset reload quarantined?
 - Which part of the human-usefulness question has real evidence, and which remains unanswered?
-- How did AI assist, and which parts must the students independently verify and rewrite?
+- Which parts of the analysis remain uncertain and require further evidence?

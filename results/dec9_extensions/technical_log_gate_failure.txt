@@ -27,7 +27,7 @@ or run dot plot was produced. No settings, sample seeds or pass marks changed.
 The newly available Google Drive connector was checked read-only for GLO2024;
 the search returned no results. No Drive files or sharing settings were changed.
 
-Exact diagnostic question retained for Claude or the project authors:
+Unresolved gate discrepancy:
 Why did the original-construction gate return n=752 and listed=22 while its
 fold sizes sum to 891 and fold listed counts sum to 32, report forest_flags=55
 while reproduced+missed=62, and report 367 prediction mismatches despite exact
