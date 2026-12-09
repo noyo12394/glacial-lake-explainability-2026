@@ -1,8 +1,8 @@
 # Why Did the Model Flag This Lake?
 
-Reconciled model-explainability project package for Ojaswi Joshi and Noyonica Chatterjee, Lehigh University. Experiments reconciled November 27, 2026; report revised December 1, 2026.
+Reconciled Explainable AI project package for Ojaswi Joshi and Noyonica Chatterjee, Lehigh University. Experiments reconciled November 27, 2026; report revised December 1, 2026.
 
-Start with the eight-page report/main.pdf, revised with a GLOF background schematic, a data-to-decision pipeline, an accuracy-versus-fidelity count diagram, and a source/period/unit table. The report/revision_notes.txt file records the recovered feedback and the corresponding changes. Editable conference-format source is `report/main.tex`; keep its `tables/` and `figures/` folders alongside it.
+Start with the eight-page report/main.pdf, revised with a GLOF background schematic, a data-to-decision pipeline, an accuracy-versus-fidelity count diagram, and a source/period/unit table. The report/revision_notes.txt file records the recovered feedback and the corresponding changes. Editable conference-format source is `report/main.tex`; keep its `tables/` and `figures/` folders alongside it. `report/ai_use.tex` and its PDF document the assisted work. The report is an **AI-assisted author-review draft**, not a claim of independently written student analysis.
 
 ## Problem statement
 
@@ -41,6 +41,7 @@ python code/make_report_tables.py
 python code/make_explanatory_diagrams.py
 cd report
 tectonic main.tex
+tectonic ai_use.tex
 ```
 
 The summary checks unique lake IDs, source-prediction agreement, train/test lake and climate-cell separation, spatial-block separation, confusion-count reconciliation, and the 891/891 CART representation check. It writes the report figures, all 62 observed contrast pairs, and the selected case.
@@ -71,10 +72,10 @@ The separate implementation helps show how backend and sampling choices affect c
 
 ## Remaining human work
 
-1. Review the report's analysis and verify that each team member can explain its numerical results and conclusions.
+1. Independently review and rewrite the report's analysis in the team's own words. The supplied course brief states: **“Not allowed: AI-written analysis or report text.”** Do not submit this assisted draft as independently authored work.
 2. Use `stakeholder_followup.md` if making claims about format preference or improved comprehension. Do not invent responses; otherwise retain H3 as unassessed and discuss qualitative needs only.
-3. Check the course's current submission page for upload mechanics and the exact conference template. Check the complete deliverables list on that page alongside the 6–8 page report, code with README, decision log, and ten-minute oral defense.
-4. Use `defense_notes.md` to prepare the two five-minute speaking parts. Each speaker should understand the experiment rather than memorize the wording.
+3. Check the course's current submission page for upload mechanics and the exact conference template. The provided brief calls for 6–8 pages, code with README, a decision log, a 1–2 page AI-use reflection, and a ten-minute oral defense.
+4. Use `defense_notes.md` to prepare the two five-minute speaking parts. Each speaker should understand the experiment rather than memorize the assisted wording.
 
 ## Sources and reuse
 

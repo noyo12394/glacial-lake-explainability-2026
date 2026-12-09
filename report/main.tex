@@ -11,14 +11,14 @@
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyfoot[L]{\footnotesize Joshi \& Chatterjee\quad Model Explainability}
+\fancyfoot[L]{\footnotesize Joshi \& Chatterjee\quad Explainable AI}
 \fancyfoot[R]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \input{tables/numbers}
 \title{\vspace{-1.4em}Why Did the Model Flag This Lake?\\
 \large Explaining Random Forest Decisions in Glacial-Lake Screening}
 \author{Ojaswi Joshi and Noyonica Chatterjee\\
-\small Lehigh University\quad DSCI 498 / ECE 350/450 Model Explainability}
+\small Lehigh University\quad DSCI 498 / ECE 350/450 Explainable AI}
 \date{\small Research report\quad Revised December 1, 2026}
 \begin{document}
 \maketitle
@@ -27,7 +27,7 @@
 \begin{abstract}
 We study explanations for a model that screens glacial lakes in Nepal and the transboundary catchments of its major rivers. Among 891 study lakes, 32 are matched to an earlier expert list; we call them listed lakes. The Random Forest flags 62 lakes for review and identifies 17 listed lakes. We explain its decisions using a surrogate, a compact decision tree trained to imitate the forest. Despite high overall agreement, the surrogate misses almost a quarter of the forest's flags and fails the stated faithfulness requirements. Input shuffling identifies forest reliance absent from the surrogate, while an observed two-lake comparison exposes a missed flag. An area-only baseline challenges the benefit of extra inputs, and adding lake growth produces a small improvement on a shared subset. A joint stakeholder interview motivates lake histories and terrain context, but improved reader understanding remains unmeasured. The main finding is that an easy-to-read surrogate can conceal important disagreements with the model it explains.
 \end{abstract}
-\noindent\textbf{Keywords:} model explainability, contrastive explanation, surrogate fidelity, Nepal, glacial lakes.
+\noindent\textbf{Keywords:} explainable AI, contrastive explanation, surrogate fidelity, Nepal, glacial lakes.
 
 \section{Background: glacial lakes and outburst floods}
 This study concerns glacial lakes in Nepal and adjoining transboundary catchments. Its coverage follows three of Nepal's major river basins: Koshi, Gandaki, and Karnali. These river systems cross national borders, so the study includes upstream lakes outside Nepal as well as lakes within it.
@@ -306,9 +306,10 @@ Surrounding slopes & Partial: mean terrain slope in a 200 m band. & Omitted. & U
 
 The study therefore supports a clear explanation result: the surrogate is insufficiently faithful under the stated criteria. Operational screening and improved reader decisions require additional domain and stakeholder evidence.
 
-\section*{Reproducibility}
+\section*{Reproducibility and AI-use record}
 The package includes frozen inputs, training identities, per-lake outputs, rules, scripts, figures, verification records, and editable LaTeX.
 
+AI assisted with selected debugging questions in Google Earth Engine and with reviewing related literature. Further AI-use details will be added by the authors.
 
 \balance
 \begin{thebibliography}{10}\small\raggedright

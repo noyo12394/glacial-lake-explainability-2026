@@ -28,7 +28,7 @@ Recorded November 11, 2026. Source: team transcript of one joint interview with 
 
 ## 4. Use nearby settlements and human review when discussing consequences
 
-**Evidence.** One researcher would consider the nearest residential area. A participant also said they would use a model flag when it came with lake history, terrain, settlement context, and human verification.
+**Evidence.** One researcher would consider the nearest residential area. A participant also said they would use an AI flag when it came with lake history, terrain, settlement context, and human verification.
 
 **Proposed decision.** Use settlement information in the case review to discuss potential consequences. Ask a reviewer to verify whether a settlement lies along a plausible downstream flow path and whether the evidence justifies closer inspection.
 

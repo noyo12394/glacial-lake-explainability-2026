@@ -50,6 +50,7 @@
   "Lake_A_area_km2": 0.119,
   "applicable_surrogate_cutoff_km2_rounded": 0.274,
   "CART_and_surrogate_defined_before_table_1": true,
+  "prior_AI_wording_and_note_removal_preserved": true,
   "all_pages_rendered_and_visually_reviewed": true,
   "independent_scientific_verification": "passed against archived frozen data",
   "model_predictions_changed": false,

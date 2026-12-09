@@ -2,5 +2,6 @@
   "date": "2026-12-01",
   "report_pages": 8,
   "first_page_draft_status_note_removed": true,
+  "short_ai_use_paragraph_retained": true,
   "all_8_pages_visually_checked": true
 }

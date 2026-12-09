@@ -15,9 +15,9 @@ Changes in the eight-page report:
 7. Added concise hypothesis/status and explanation-method tables. Preserved matched model comparisons, the real two-lake case, growth and robustness results.
 8. Shortened the main-text debugging account, preserving all raw evidence and the full diagnosis in the package.
 9. Preserved the failed faithfulness result, unresolved crosswalks, historical/current date mismatch, unlisted-label limitations, and H3 as unassessed.
-10. Removed draft wording from running footers.
+10. Removed draft wording from running footers; first-page draft status and the AI process record retain accurate authorship disclosure.
 
-Five figures and seven tables appear in the main report. Computational results are unchanged by this revision.
+Five figures and seven tables appear in the main report. Computational results are unchanged by this revision. The AI-assisted draft still requires independent author verification and rewriting under the supplied course brief.
 
 
 December 1, 2026: revision for a reader with no background
@@ -31,7 +31,7 @@ December 1, 2026: revision for a reader with no background
 8. Compared Lake A's 0.119 square kilometers with its applicable round-3 surrogate cutoff of about 0.274. The text states that this surrogate misses the forest's flag.
 9. Verified that climate-cell removal excludes four listed candidates in every round, clarified that the paired-years fidelity row targets the seven-input forest rather than the growth forest, and placed definitions before Table 1.
 
-The report has eight pages, five figures and seven tables. Model predictions and primary records are unchanged.
+The earlier requested removal of the first-page draft-status note and the short AI-use wording are retained. The report has eight pages, five figures and seven tables. Model predictions and primary records are unchanged.
 
 
 December 1, 2026: restore the domain benchmark and disagreements
@@ -39,4 +39,4 @@ December 1, 2026: restore the domain benchmark and disagreements
 2. Renamed Section 7.4 to Where the methods disagree. Named forest reliance on elevation/slope omitted by the surrogate, the round-2 precipitation rule versus its smaller global shuffling effect, and Lake A's local output disagreement. Explained the methods' differing scopes and the surrogate's approximation error.
 3. Verified the exact exported round-3 tree: its small-area branch is a terminal unflagged leaf; the temperature test is only on the larger-area branch. Added this placement explicitly to the Lake A explanation.
 
-The report remains eight pages with five figures and eight tables. Previous reader-clarity edits are retained. Predictions and model scores are unchanged.
+The report remains eight pages with five figures and eight tables. Previous reader-clarity edits and requested AI-use wording are retained. Predictions and model scores are unchanged.

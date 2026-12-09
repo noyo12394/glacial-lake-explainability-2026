@@ -13,6 +13,7 @@
     7,
     8
   ],
+  "ai_record_pages": 2,
   "primary_records_unchanged": [
     "data/cohort.csv",
     "results/gee/pooled_metrics.csv",

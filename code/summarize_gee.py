@@ -110,9 +110,9 @@ diagnosis=[]
 for fold in [0,1,2]:
     a=diag.loc[(diag.fold==fold)&(diag.variant=='original_filter_order')].iloc[0]
     b=diag.loc[(diag.fold==fold)&(diag.variant=='audit_filter_order')].iloc[0]
-    original_ids=set(a.train_ids.split('|'));audit_ids=set(b.train_ids.split('|'))
-    diagnosis.append(dict(fold=fold,n_original=len(original_ids),n_audit=len(audit_ids),
-                          original_only=len(original_ids-audit_ids),audit_only=len(audit_ids-original_ids),shared=len(original_ids&audit_ids)))
+    ai=set(a.train_ids.split('|'));bi=set(b.train_ids.split('|'))
+    diagnosis.append(dict(fold=fold,n_original=len(ai),n_audit=len(bi),
+                          original_only=len(ai-bi),audit_only=len(bi-ai),shared=len(ai&bi)))
 assert (diag.repeat_rf_disagreements==0).all()
 pd.DataFrame(diagnosis).to_csv(O/'sampling_diagnosis.csv',index=False)
 

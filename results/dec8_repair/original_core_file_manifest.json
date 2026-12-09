@@ -363,6 +363,14 @@
     "bytes": 2440,
     "sha256": "ed6a71aa9480fabfe241c72ff16f23d328f7970eb5b355c2049503573db13b5c"
   },
+  "report/ai_use.pdf": {
+    "bytes": 18860,
+    "sha256": "094e369b8061bc9e234f31e6b75f1802744ac87cd3d098d8c05edda83c5dcf6d"
+  },
+  "report/ai_use.tex": {
+    "bytes": 6773,
+    "sha256": "43f6dc0963976ae9993037310b41e532bcdc2b1f68fa22d2423682ee61b76dfc"
+  },
   "report/figures/fidelity.pdf": {
     "bytes": 14391,
     "sha256": "e4a7b25030e3df3f1416d9a02a62e00866869fc8a8cc519624eaf374eef0072b"
@@ -446,6 +454,10 @@
   "results/contrastive_pairs.csv": {
     "bytes": 17260,
     "sha256": "5456372abdb5018ef25b9ed6accc561d36144ec1e3fd00c8591f40bfbaa74957"
+  },
+  "results/disclosure_revision_verification.json": {
+    "bytes": 213,
+    "sha256": "e0f74017c3856b5b5475fc51595aeae5161f09cc4ccc8e37c48a47582ad2b662"
   },
   "results/domain_check_verification.json": {
     "bytes": 928,

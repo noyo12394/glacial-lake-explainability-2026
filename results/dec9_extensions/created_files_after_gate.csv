@@ -1,5 +1,5 @@
 file,bytes
-RUN_INSTRUCTIONS.txt,2524
+RUN_INSTRUCTIONS.txt,2615
 archive_predictions_snapshot.csv,492459
 build_ee_script.py,9128
 created_files.csv,1782
@@ -15,9 +15,9 @@ reproduction_gate_observed.json,1265
 requirements_extensions.txt,19
 summarize_pairs.py,11943
 summarize_runs.py,11513
-task_a_validation.json,3995
-technical_log.txt,3978
-technical_log_gate_failure.txt,2529
+task_a_validation.json,4471
+technical_log.txt,4750
+technical_log_gate_failure.txt,2563
 technical_log_resume.txt,394
 training_reference_snapshot.csv,176337
 training_standardization.csv,1304

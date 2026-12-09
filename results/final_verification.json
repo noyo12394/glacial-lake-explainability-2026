@@ -6,6 +6,7 @@
   "supplementary_local_saved_RF_reload_891_rows": true,
   "failed_GEE_asset_reload_disclosed": true,
   "main_PDF_pages": 8,
+  "ai_use_PDF_pages": 2,
   "human_followup_not_fabricated": true,
   "frozen_cohort_sha256": "076dcbb39c1e34b6785d7fd4fb959db8bb347e68e45c2ccd8317eae80821d2a1"
 }

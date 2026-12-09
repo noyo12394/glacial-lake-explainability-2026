@@ -83,7 +83,7 @@ for fold in [0,1,2]:
 checks['supplementary_local_saved_RF_reload_891_rows']=True
 assert json.loads((R/'data/provenance/asset_reload_check.json').read_text())['status']=='FAILED_RELOAD_QUARANTINED'
 checks['failed_GEE_asset_reload_disclosed']=True
-for name,low,high in [('main',6,8)]:
+for name,low,high in [('main',6,8),('ai_use',1,2)]:
     reader=PdfReader(R/'report'/f'{name}.pdf')
     assert low<=len(reader.pages)<=high
     text='\n'.join(page.extract_text() or '' for page in reader.pages)

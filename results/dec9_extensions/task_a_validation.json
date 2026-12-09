@@ -63,31 +63,31 @@
   "cutoff_definition": "root log_area threshold from exported SMILE text; exp(threshold) in km2; exported precision retained",
   "sources": {
     "snapshot": {
-      "path": "./data/archive/GLO2024_inputs_snapshot_20261127.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/archive/GLO2024_inputs_snapshot_20261127.csv",
       "sha256": "961e83f842c67367227fd8c70dacbb2c30c84b1c13b31fedcb0fe70e97bd1643"
     },
     "fold_counts": {
-      "path": "./data/archive/GLO2024_fold_counts.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/archive/GLO2024_fold_counts.csv",
       "sha256": "f03fec869e56e072d19aa7642ccbbd05b0ef52b92a4d4539a32e37b8aeea0712"
     },
     "predictions": {
-      "path": "./data/reconciled/GLO2024_reconciled_20261127_predictions_complete.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/reconciled/GLO2024_reconciled_20261127_predictions_complete.csv",
       "sha256": "de7ee34d561240c1114d81d94a1e978f377ac6dda172565d349b3cc148ec02f0"
     },
     "training": {
-      "path": "./data/reconciled/GLO2024_reconciled_20261127_training.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/reconciled/GLO2024_reconciled_20261127_training.csv",
       "sha256": "5b42730e747896b050b250317465da5cc46d9aaeba8daa7e0b0f1d02f8a4ded2"
     },
     "rules": {
-      "path": "./data/reconciled/GLO2024_reconciled_20261127_rules.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/reconciled/GLO2024_reconciled_20261127_rules.csv",
       "sha256": "da00ff229429b993dd620ffa5f6666bc516d52fe1cd5a9c899e180bfa5dfe722"
     },
     "archive": {
-      "path": "./data/archive/GLO2024_out_of_fold_predictions.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/data/archive/GLO2024_out_of_fold_predictions.csv",
       "sha256": "d4fd17712fd68b080ab507a9b90ad988819a7f09b201e1c4018c9772cac4f0c7"
     },
     "pairs": {
-      "path": "./results/gee/contrastive_pairs.csv",
+      "path": "/Users/nchatterjee/Documents/Codex/2026-11-27/yo/outputs/lake_project/results/gee/contrastive_pairs.csv",
       "sha256": "b6a97aa36054cacccb1a32a9dd51c6e5fa297c5749f2a55916e898a852e5db20"
     }
   }
