@@ -1,0 +1,92 @@
+DECEMBER 8 REPAIR — COMPLETE
+
+What she reported
+Task B (training-sample variability) did not run. The December 3 base gate
+reported 752 lakes and 367 mismatches. Its fold counts still sum to 891 and
+its surrogate confusion counts imply 62 forest flags, while its forest
+summary says 55. Those observations do not establish that the forest itself
+changed. The raw failed result is preserved in ../dec9_extensions/.
+Task A (all 62 comparison pairs) was already complete.
+
+What changed
+The new script transfers complete per-lake records, grouped by fold, in one
+evaluated snapshot. It computes the gate counts and ID comparisons from those
+records. IDs and predictions are never joined by separate array positions.
+Training IDs, measurements, labels, fold sizes, and train/test separation are
+checked against SHA256-verified references. Exports are built from the exact
+validated snapshot rather than evaluating the models again during export.
+The original validity/filter order, sampling rule, model hyperparameters,
+forest seed, twenty registered sampling seeds, and 90% criteria are retained.
+Variants run sequentially only after the original base gate passes. An invalid
+variant stops further fits/exports. No classifier assets are loaded or written.
+No new scientific result is claimed from the offline regression fixtures.
+
+Run in Earth Engine
+1. Sign in to https://code.earthengine.google.com/ with the account that can
+   use project deft-manifest-427011-p7 and read glo_2024_inputs_v1.
+2. Create a NEW script named dec8_seed_variability_repaired_rerun. Do not overwrite
+   the previous script or any archived source.
+3. Paste the entire dec8_seed_variability_repaired.js and click Run.
+   The generated file is standalone; reference.json is already embedded.
+   For a base-only diagnostic, set CREATE_VARIANTS=false before running.
+4. Inspect REPRODUCTION_GATE_JSON. It must say passed:true, n:891,
+   listed:32, listed_found:17, forest_flags:62, flags_reproduced:48,
+   flags_missed:14, flags_extra:18, and zero base prediction mismatches.
+   If it fails, preserve its errors and STOP. Do not change thresholds,
+   reference decisions, training IDs or cohort construction to force a pass.
+5. With CREATE_VARIANTS=true, leave the editor open while it evaluates all
+   twenty registered seeds. It creates a task only after that run validates.
+   When DONE appears, start the 21 CSV tasks in Tasks. The Drive destination
+   is dec8_repaired_sampling. No original output is replaced.
+6. Download the 21 CSVs into results/dec8_repair/exports/.
+7. Completed outputs are already in analysis/. To recompute into a NEW
+   directory, using Python 3.11 with matplotlib available, run:
+      python3 summarize_runs.py --output analysis_rerun
+   It creates all requested metrics, summaries, training/prediction files,
+   surrogate conditions, the checked base gate, and the two-panel dot plot.
+   To validate a downloaded base export alone before requiring variants:
+      python3 summarize_runs.py --base-only --output base_validation
+   These commands refuse to replace result files. Use a new output directory
+   for another execution. References are read from ../dec9_extensions/.
+
+Offline verification already completed
+15 JavaScript regression checks passed, including shuffled record order,
+corrupted predictions, duplicate/missing lakes, input changes, leakage, failed
+base preventing every variant, and exporting the exact validated records.
+The Python processor accepts the archived-data fixture and rejects one
+changed forest decision without writing results. JavaScript/Python syntax
+checks passed. Shared model functions differ only in the exposed sampling
+seed argument. The fixture is a test input, not an Earth Engine run.
+
+Completed cloud execution, December 8, 2026 (Asia/Kolkata)
+The new script was saved as:
+users/noyonica123chatterjee/SolidGrids_India_250m/dec8_seed_variability_repaired
+The browser base gate PASSED: 891 lakes, 32 listed, 17 listed found, 62 flags,
+48 reproduced, 14 missed, 18 extra, zero per-lake forest mismatches, and exact
+base training identities. All twenty registered variants passed record and
+training checks. All 21 CSV export tasks completed and were downloaded from:
+https://drive.google.com/drive/folders/1k4a0IKlrUukYSVBUi9-pHRO365wqSuDD
+The local processor passed on every export and created all outputs in analysis/.
+Independent recomputation verified all model counts, balanced accuracy values,
+and summary statistics. The dot plot was visually inspected.
+
+Observed variant results (technical counts only)
+- Listed lakes found: min 8, median 12, max 17 (of 32).
+- Forest flags: min 30, median 42.5, max 83.
+- Surrogate flag fidelity: 42.86% to 91.11%.
+- Surrogate passes BOTH original 90% marks in 2/20 runs.
+- Seven-input CART beats area-only CART in 7/20 runs.
+- Area stump balanced accuracy >= forest in 18/20 runs.
+
+The earlier independent aggregate result remains preserved. The repaired
+record-based gate succeeded with unchanged scientific construction; no
+platform-level explanation for the earlier conflicting aggregates is asserted.
+The local API permission problem remains, but authenticated Code Editor
+execution successfully completed the task without changing permissions.
+A storage error during download was resolved by clearing the disposable pip
+cache. Original project files and personal files were preserved.
+
+Regression checks can be repeated with Node.js:
+  node test_record_validation.js
+The included fixture is explicitly archived data. To rebuild it:
+  python3 build_test_fixture.py

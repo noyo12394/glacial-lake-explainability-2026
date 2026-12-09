@@ -1,0 +1,30 @@
+{
+  "round_3_area_cutoff_km2": 0.2738102310369344,
+  "area_below_cutoff_routes_directly_to_unflagged_leaf_2": true,
+  "temperature_split_only_on_larger_lake_branch": true,
+  "Lake_A_surrogate": 0,
+  "Lake_A_forest": 1,
+  "shuffling_decision_changes_percent": {
+    "log_area": 10.4,
+    "elevation_m": 3.2,
+    "surround_slope_deg": 2.7,
+    "annual_precip_mm": 1.3
+  },
+  "domain_table_rows": [
+    "Size",
+    "Growth",
+    "Dam",
+    "Glacier",
+    "Surrounding slopes"
+  ],
+  "model_predictions_changed": false,
+  "pages": 8,
+  "tables": 8,
+  "figures": 5,
+  "revision_date": "2026-12-01",
+  "all_eight_pages_visually_reviewed": true,
+  "domain_benchmark_source": "ICIMOD 2020, section 3.5.1 and figure 3.2",
+  "precipitation_in_round_2_surrogate_verified": true,
+  "elevation_and_slope_absent_from_all_base_surrogates_verified": true,
+  "report_sha256": "fe9a1b9d57caa8eb7df24da74998f6bb4288ecaa526ebf7dc802e747b1df036b"
+}

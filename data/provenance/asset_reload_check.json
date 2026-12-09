@@ -1,0 +1,52 @@
+{
+  "status": "FAILED_RELOAD_QUARANTINED",
+  "date": "2026-11-27",
+  "expected_RF_matrix": [
+    [
+      814,
+      45
+    ],
+    [
+      15,
+      17
+    ]
+  ],
+  "observed_loaded_RF_matrix": [
+    [
+      52,
+      807
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "observed_loaded_surrogate_historical_matrix": [
+    [
+      772,
+      87
+    ],
+    [
+      13,
+      19
+    ]
+  ],
+  "schema": [
+    "log_area",
+    "elevation_m",
+    "surround_slope_deg",
+    "warm_temp_c",
+    "annual_precip_mm",
+    "modis_lst_c",
+    "modis_snow_freq"
+  ],
+  "action": "No area-swap result accepted. No saved-asset inference used in report. Source graphs, selected training IDs and validated per-lake predictions retained.",
+  "completed_tasks": {
+    "fold0_rf": "SUPH2KSIQTO4JFHPNZ2SVT4K",
+    "fold0_surrogate": "S4OMZ4ZGKRWKXZZGMQMDBLCC",
+    "fold1_rf": "3V5FCYDLZYL5TZUFR6FYL2YK",
+    "fold1_surrogate": "EMSSYD52JO7MAXBIAFBGJQTB",
+    "fold2_rf": "7E7PYVKFRPZS6BUKLOCEXVHB",
+    "fold2_surrogate": "JJBR6DU6YUUV44K7DJMUQY27"
+  }
+}

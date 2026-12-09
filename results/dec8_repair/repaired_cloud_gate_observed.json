@@ -1,0 +1,49 @@
+{
+  "observed_in": "Signed-in Safari Earth Engine Code Editor Console",
+  "script": "users/noyonica123chatterjee/SolidGrids_India_250m/dec8_seed_variability_repaired",
+  "result": {
+    "passed": true,
+    "sampling_seed": 20261110,
+    "n": 891,
+    "listed": 32,
+    "listed_found": 17,
+    "forest_flags": 62,
+    "flags_reproduced": 48,
+    "flags_missed": 14,
+    "flags_extra": 18,
+    "forest_confusion": [
+      [
+        814,
+        45
+      ],
+      [
+        15,
+        17
+      ]
+    ],
+    "surrogate_confusion": [
+      [
+        811,
+        18
+      ],
+      [
+        14,
+        48
+      ]
+    ],
+    "forest_prediction_mismatches_vs_base": 0,
+    "missing_ids": [],
+    "mismatch_ids_vs_base": [],
+    "errors": [],
+    "fold_n": [
+      293,
+      304,
+      294
+    ],
+    "fold_listed": [
+      11,
+      11,
+      10
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.aux
+*.log
+*.out
+*.xdv
+*.synctex.gz
+.DS_Store
+.venv/

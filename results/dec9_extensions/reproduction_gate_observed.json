@@ -1,0 +1,35 @@
+{
+  "status": "failed",
+  "observed_in": "Safari Earth Engine Code Editor Console",
+  "script": "users/noyonica123chatterjee/SolidGrids_India_250m/dec9_seed_variability",
+  "local_script_sha256": "fc39f02eddfb25d7f94c43d5f7db7606995cb26c2d199bdab2a6e2c0ae953135",
+  "console_result": {
+    "n": 752,
+    "listed": 22,
+    "listed_found": 18,
+    "forest_flags": 55,
+    "flags_reproduced": 48,
+    "flags_missed": 14,
+    "flags_extra": 18,
+    "prediction_mismatches": 367,
+    "training_ids_equal": true,
+    "fold_n": [293, 304, 294],
+    "fold_listed": [11, 11, 10],
+    "passed": false
+  },
+  "expected": {
+    "n": 891,
+    "listed": 32,
+    "listed_found": 17,
+    "forest_flags": 62,
+    "flags_reproduced": 48,
+    "flags_missed": 14,
+    "flags_extra": 18,
+    "prediction_mismatches": 0
+  },
+  "console_stop_message": "STOP: reproduction gate failed. No variants or exports created.",
+  "variants_run": 0,
+  "export_tasks_created": 0,
+  "rerun_after_failure": false,
+  "note": "Raw Console result preserved without reconciling its conflicting totals. The fold counts sum to 891 lakes and 32 listed lakes, but n and listed differ. The reported forest flags also conflict with reproduced plus missed flags. No cause is inferred and no gate is bypassed."
+}

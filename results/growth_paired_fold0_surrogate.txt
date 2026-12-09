@@ -1,0 +1,10 @@
+|--- log_area <= -0.717463
+|   |--- annual_precip_mm <= 3854.255127
+|   |   |--- class: 0
+|   |--- annual_precip_mm >  3854.255127
+|   |   |--- class: 0
+|--- log_area >  -0.717463
+|   |--- surround_slope_deg <= 20.056584
+|   |   |--- class: 0
+|   |--- surround_slope_deg >  20.056584
+|   |   |--- class: 1

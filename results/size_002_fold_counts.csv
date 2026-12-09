@@ -1,0 +1,4 @@
+experiment,fold,train_pool,train_n,train_positive,test_n,test_positive
+size_002,0,416,72,18,237,11
+size_002,1,422,68,17,226,11
+size_002,2,398,72,18,242,10

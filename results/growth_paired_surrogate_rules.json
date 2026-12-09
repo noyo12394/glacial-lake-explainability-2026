@@ -1,0 +1,30 @@
+[
+  {
+    "fold": 0,
+    "used_features": [
+      "log_area",
+      "surround_slope_deg",
+      "annual_precip_mm"
+    ],
+    "rules": "|--- log_area <= -0.717463\n|   |--- annual_precip_mm <= 3854.255127\n|   |   |--- class: 0\n|   |--- annual_precip_mm >  3854.255127\n|   |   |--- class: 0\n|--- log_area >  -0.717463\n|   |--- surround_slope_deg <= 20.056584\n|   |   |--- class: 0\n|   |--- surround_slope_deg >  20.056584\n|   |   |--- class: 1\n",
+    "leaves": 4
+  },
+  {
+    "fold": 1,
+    "used_features": [
+      "log_area",
+      "elevation_m"
+    ],
+    "rules": "|--- log_area <= 0.010632\n|   |--- log_area <= -1.157163\n|   |   |--- class: 0\n|   |--- log_area >  -1.157163\n|   |   |--- elevation_m <= 5107.012695\n|   |   |   |--- class: 1\n|   |   |--- elevation_m >  5107.012695\n|   |   |   |--- class: 0\n|--- log_area >  0.010632\n|   |--- class: 1\n",
+    "leaves": 4
+  },
+  {
+    "fold": 2,
+    "used_features": [
+      "log_area",
+      "annual_precip_mm"
+    ],
+    "rules": "|--- log_area <= -1.045203\n|   |--- log_area <= -2.026114\n|   |   |--- class: 0\n|   |--- log_area >  -2.026114\n|   |   |--- class: 0\n|--- log_area >  -1.045203\n|   |--- annual_precip_mm <= 965.305756\n|   |   |--- class: 0\n|   |--- annual_precip_mm >  965.305756\n|   |   |--- class: 1\n",
+    "leaves": 4
+  }
+]

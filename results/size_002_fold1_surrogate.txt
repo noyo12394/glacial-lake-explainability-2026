@@ -1,0 +1,10 @@
+|--- log_area <= -0.282935
+|   |--- warm_temp_c <= 5.670006
+|   |   |--- class: 0
+|   |--- warm_temp_c >  5.670006
+|   |   |--- class: 0
+|--- log_area >  -0.282935
+|   |--- elevation_m <= 5110.111572
+|   |   |--- class: 1
+|   |--- elevation_m >  5110.111572
+|   |   |--- class: 0

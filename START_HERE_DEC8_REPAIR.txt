@@ -1,0 +1,16 @@
+TASK A: DONE — all 62 comparison pairs remain in results/dec9_extensions/.
+TASK B: DONE — the repaired cloud reproduction gate passed and all twenty
+registered sampling seeds completed.
+
+New code, execution evidence, downloaded exports and all requested results are
+in results/dec8_repair/. Start with RUN_INSTRUCTIONS.txt. The metrics, summaries,
+surrogate conditions, dot plot and 21 per-run prediction/training files are in
+results/dec8_repair/analysis/.
+
+Base reproduction: all 891 forest decisions and original training IDs match.
+Variants: 2/20 surrogates pass both original 90% criteria. Model settings and
+pass criteria were retained. No saved classifier assets were used.
+
+The original code and failed gate remain preserved. file_manifest.json covers
+the current package. The original core manifest is preserved in the repair
+folder as original_core_file_manifest.json.

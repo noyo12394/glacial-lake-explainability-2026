@@ -1,0 +1,4 @@
+study,fold,prediction,exported_tp,exported_tn,exported_fp,exported_fn,recomputed_tp,recomputed_tn,recomputed_fp,recomputed_fn
+growth,pooled,rf_original,15,808,33,17,15,810,33,17
+size_002,pooled,rf_area,7,430,11,15,9,631,42,23
+size_002,pooled,rf_surrogate,19,648,7,28,18,651,8,28

@@ -1,0 +1,28 @@
+2026-12-08 Asia/Kolkata
+Task A: DONE (previously completed; preserved unchanged).
+Task B: DONE.
+
+1. Reviewed prior chat Run lake model extension analysis and the original
+   README, decision log, reference exports and observed failed gate.
+2. Repaired record validation/transport in a separate directory and new EE
+   script; retained all scientific settings and registered seeds.
+3. Passed 15 gate regressions and Python archived-fixture pass/fail checks.
+4. Ran the new script in the authenticated Earth Engine Code Editor.
+5. Observed base gate PASS with all 891 decisions and training IDs identical.
+6. Completed twenty registered sampling variants; every run passed input,
+   fold, identity and leakage checks.
+7. Submitted all 21 CSV export tasks. Completed files are in Drive folder
+   dec8_repaired_sampling. export_provenance.json records each original URL,
+   byte size and SHA256.
+8. Downloaded and locally validated all raw exports, then wrote all requested
+   metric summaries, surrogate conditions, prediction/training files and plot.
+9. Independently recomputed model counts, balanced accuracy and all summary
+   statistics. Visually inspected the plot.
+10. Storage initially blocked downloads. With user authorization, cleared
+    disposable pip caches (previously about 625 MiB); disk availability then
+    showed about 1.2 GiB. Only this task's redundant temporary files and that
+    cache were removed. Personal files and original project files remain.
+
+No classifier assets were used or overwritten. No report prose was rewritten.
+No permissions, sharing, credentials, model settings or pass criteria changed.
+The earlier raw failure remains archived; its platform-level cause is unknown.

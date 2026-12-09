@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-27",
+  "timezone": "America/New_York",
+  "snapshot_source_script": "https://code.earthengine.google.com/5778e5073f151aea7aa90e8e0a711185",
+  "reconciled_v1_source_script": "https://code.earthengine.google.com/93e1aefdfb588195f2da4eb62df350af",
+  "diagnosis": "Paired GEE diagnostic reproduced both historical matrices. Reversing validity/eligibility filter order changed sampled training identities by 37, 42 and 40 per draw. Repeated fits on each fixed sample gave zero disagreements. The underlying platform mechanism is unknown.",
+  "primary_backend": "Earth Engine SMILE, original cohort construction",
+  "supplementary_backend": "scikit-learn 1.4.2, separate hashed sampling protocol",
+  "stakeholder_followup": "Not conducted in this session. No preference or comprehension outcome has been invented.",
+  "classifier_asset_status": "Six export tasks completed. Subsequent reload verification FAILED and assets were quarantined. They are not used as result authorities."
+}

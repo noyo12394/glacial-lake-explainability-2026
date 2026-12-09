@@ -1,0 +1,26 @@
+{
+  "archived_rows": 891,
+  "current_asset_rows": 3152,
+  "matched_archived_ids": 891,
+  "differences": {
+    "log_area": 0,
+    "elevation_m": 0,
+    "surround_slope_deg": 0,
+    "warm_temp_c": 0,
+    "annual_precip_mm": 0,
+    "modis_lst_c": 0,
+    "modis_snow_freq": 0,
+    "area_km2": 0,
+    "area2017": 0,
+    "match_y": 0,
+    "fold": 0,
+    "era_cell": 0,
+    "eligible": 0,
+    "basin": 0
+  },
+  "numeric_tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-12
+  },
+  "all_compared_fields_equal": true
+}

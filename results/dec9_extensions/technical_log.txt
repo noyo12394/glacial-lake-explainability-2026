@@ -1,0 +1,62 @@
+2026-12-03 America/New_York
+Project: .
+All new project files are under results/dec9_extensions/.
+This chat's outputs/dec9_extensions is a symlink to that directory.
+
+Task A: DONE
+- Read README.md and decision_log.md; announced the authoritative files.
+- Rebuilt all pairs from base predictions using the actual fold training
+  samples, seven inputs, population SD (ddof=0), same basin and test fold,
+  and nearest opposite forest decision. All 62 agree with the existing export.
+- Required closest IDs and fold match; distance 0.5897631868425075 rounds to 0.590.
+- Checked 891 unique held-out lakes, 32 listed lakes, fold test/listed sizes,
+  training counts 68/68/72, train/test identity, ERA5-cell and block separation,
+  frozen measurements, training/rule identities, and all archived RF decisions.
+- Wrote both requested CSVs, the requested bar chart, training standardization
+  values and machine-readable validation evidence. Visually inspected the chart.
+- Used an isolated Python environment because bundled matplotlib was absent.
+
+Task B: PREPARED; STUCK BEFORE THE REPRODUCTION GATE
+- Pre-registered the 20 explicit seeds, fixed setup, metrics, SD convention
+  and pass marks in decision_log_dec9.md before any new model fit.
+- Located the only unlisted-sampling draw in sample(pool):
+  randomColumn('sample_u', SEED, 'uniform', ['lake_uid']).
+- Built a new JS source exposing only that argument as samplingSeed.
+  Forest seed remains SEED=20261110. Original cohort-filter order is retained.
+- The generated ready script embeds all 891 archived decisions and the three
+  original training-ID sets. It creates no variants or exports before gate pass.
+- Added a local processor for pooled integer-count metrics, per-run predictions
+  and training IDs, surrogate thresholds/conditions, all summaries and dot plot.
+- Python syntax checks and JS syntax check passed. Independently exercised the
+  processor's metric calculation on the archived base forest: tp=17, fp=45,
+  fn=15, tn=814, flags=62, balanced accuracy=0.7394317520372526.
+- No new Earth Engine model has been run. No reproduction result is claimed.
+  No sampling variants, runs_metrics.csv, runs_summary.csv or run dot plot exist.
+
+Access errors and recovery attempts:
+1. Earth Engine Python API 1.5.0 is installed in /opt/anaconda3/bin/python.
+   Initialize(project='deft-manifest-427011-p7') failed with HTTP 403,
+   USER_PROJECT_DENIED: Caller does not have required permission to use project
+   deft-manifest-427011-p7. Missing serviceusage.services.use.
+   No IAM, sharing or credential changes were made.
+2. Several original files became compressed,dataless iCloud placeholders;
+   reads returned TimeoutError: [Errno 60] Operation timed out.
+   Finder Download Now was attempted and Finder reported:
+   Couldn't communicate with a helper application.
+3. Opened the README's archived Earth Engine source link in a new Safari tab:
+   https://code.earthengine.google.com/93e1aefdfb588195f2da4eb62df350af
+   Read/copied the original source without editing or executing it. Retained
+   the observed shared base functions in ee_base_functions.js. The archived
+   linked script has old classifier-export code; none of that is in the new JS.
+4. Recovered archived predictions and training CSVs from previous-chat saved
+   copies into new local snapshots. SHA256 values match Task A's source hashes.
+5. Drive search for GLO2024 in the default noc224@lehigh.edu account returned
+   no files. That account displayed Storage full. No files were deleted.
+6. Browser computer-use connection briefly returned a native-pipe error.
+   Its last check then reported: The Mac is locked and automatic unlock could
+   not unlock it. Ask the user to unlock the Mac manually before continuing.
+   Requested an unlock from the user. No lock or authentication bypass attempted.
+
+
+Resume: unlock the Mac and continue direct Code Editor execution. The ready
+script and optional manual steps are described in RUN_INSTRUCTIONS.txt.

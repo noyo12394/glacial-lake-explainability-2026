@@ -1,0 +1,4 @@
+experiment,fold,train_pool,train_n,train_positive,test_n,test_positive
+local_v1,0,513,68,17,293,11
+local_v1,1,510,68,17,304,11
+local_v1,2,515,72,18,294,10

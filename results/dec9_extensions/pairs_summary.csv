@@ -1,0 +1,23 @@
+category,metric,value,unit
+largest_difference_input,log_area,23,pairs
+largest_difference_input,elevation_m,10,pairs
+largest_difference_input,surround_slope_deg,8,pairs
+largest_difference_input,warm_temp_c,6,pairs
+largest_difference_input,annual_precip_mm,4,pairs
+largest_difference_input,modis_lst_c,5,pairs
+largest_difference_input,modis_snow_freq,6,pairs
+count,pairs,62,pairs
+count,surrogate_flags_A,48,pairs
+count,surrogate_does_not_flag_A,14,pairs
+count,surrogate_reproduces_both_decisions,38,pairs
+count,A_area_larger_than_B,61,pairs
+count,identical_air_temperature_and_precipitation,16,pairs
+count,same_era_cell,16,pairs
+count,A_area_below_root_cutoff,17,pairs
+count,A_listed,17,pairs
+count,B_listed,6,pairs
+count,A_or_B_listed,20,pairs
+count,A_and_B_listed,3,pairs
+distance,distance_min,0.5897631868425075,training-standardized Euclidean distance
+distance,distance_median,1.5157510412385164,training-standardized Euclidean distance
+distance,distance_max,3.82976186119258,training-standardized Euclidean distance

@@ -1,0 +1,326 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[left=0.68in,right=0.68in,top=0.7in,bottom=0.72in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times,microtype,graphicx,booktabs,tabularx,amsmath,amssymb,xcolor,url,fancyhdr}
+\usepackage{enumitem,float,balance}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\brokenpenalty=10000
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize Joshi \& Chatterjee\quad Model Explainability}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\input{tables/numbers}
+\title{\vspace{-1.4em}Why Did the Model Flag This Lake?\\
+\large Explaining Random Forest Decisions in Glacial-Lake Screening}
+\author{Ojaswi Joshi and Noyonica Chatterjee\\
+\small Lehigh University\quad DSCI 498 / ECE 350/450 Model Explainability}
+\date{\small Research report\quad Revised December 1, 2026}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\raggedbottom
+\begin{abstract}
+We study explanations for a model that screens glacial lakes in Nepal and the transboundary catchments of its major rivers. Among 891 study lakes, 32 are matched to an earlier expert list; we call them listed lakes. The Random Forest flags 62 lakes for review and identifies 17 listed lakes. We explain its decisions using a surrogate, a compact decision tree trained to imitate the forest. Despite high overall agreement, the surrogate misses almost a quarter of the forest's flags and fails the stated faithfulness requirements. Input shuffling identifies forest reliance absent from the surrogate, while an observed two-lake comparison exposes a missed flag. An area-only baseline challenges the benefit of extra inputs, and adding lake growth produces a small improvement on a shared subset. A joint stakeholder interview motivates lake histories and terrain context, but improved reader understanding remains unmeasured. The main finding is that an easy-to-read surrogate can conceal important disagreements with the model it explains.
+\end{abstract}
+\noindent\textbf{Keywords:} model explainability, contrastive explanation, surrogate fidelity, Nepal, glacial lakes.
+
+\section{Background: glacial lakes and outburst floods}
+This study concerns glacial lakes in Nepal and adjoining transboundary catchments. Its coverage follows three of Nepal's major river basins: Koshi, Gandaki, and Karnali. These river systems cross national borders, so the study includes upstream lakes outside Nepal as well as lakes within it.
+
+A glacial lake is a body of water associated with a glacier or its former landscape. Some lakes collect meltwater behind a ridge of rock and sediment left by a glacier, called a \emph{moraine}. A glacial lake outburst flood (GLOF) occurs when stored water escapes rapidly. Rock or ice falling into a moraine-dammed lake can generate waves, and dam instability can allow a rapid release. A flood may then affect people and infrastructure downstream \cite{rounce}. Figure~\ref{fig:physical} illustrates this setting.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/glof_context.pdf}
+\caption{A conceptual moraine-dammed lake and a possible water-release pathway. The glacier supplies water, the moraine holds it back, and the valley connects the lake with downstream people and infrastructure.}
+\label{fig:physical}
+\end{figure}
+
+Researchers assessing a lake inspect its size and growth, its dam, nearby glaciers, possible rock or ice falls, and downstream exposure. Satellite inventories help locate and measure many lakes. Our project asks how a model and its explanations could help a researcher choose which lake to examine next.
+
+\section{Problem and research question}
+The intended stakeholder is a hydrology, flood-modeling, or water-resources researcher. The practical decision is \emph{which lake to inspect next}. The model learns to distinguish study lakes matched to an earlier list from unlisted comparison lakes. The International Centre for Integrated Mountain Development (ICIMOD) lists lakes assessed as potentially dangerous. Throughout this report, the matched study cases are called \emph{listed lakes}; the comparison group is called \emph{unlisted lakes}.
+
+\textbf{The model names.} A decision tree asks successive questions, such as whether lake area exceeds a threshold, until it reaches a \emph{leaf}, an endpoint assigning an output. Our \emph{CART classifier} is one decision tree trained using the Classification and Regression Trees method. The \emph{forest} is a Random Forest combining the votes of many trees \cite{breiman}. The \emph{surrogate} is a separate tree, with at most four leaves, trained to imitate the forest rather than the ICIMOD list. These names distinguish the classifier from the model used to explain it.
+
+We use \emph{contrastive explanation}: why does the forest flag Lake A while leaving a similar Lake B unflagged? B is the comparison lake, sometimes called a foil \cite{lipton}. The comparison supplies a concrete alternative against which to examine A's output.
+
+\textbf{Problem statement.} A surrogate can make a forest easier to read while omitting some of its decisions. We test that loss of fidelity, compare it with other explanation methods, and identify what information researchers want to see.
+
+\textbf{Research question.} For researchers choosing a glacial lake to inspect, can a two-lake comparison improve understanding of a forest flag without losing faithfulness to that model?
+
+Here, \emph{faithfulness} means agreement with the fitted model's behavior. We evaluate this agreement with held-out predictions. Whether a display improves human understanding is a separate question requiring reader evidence. This lake-screening study replaced the earlier flood-network proposal following scope feedback.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/study_pipeline.pdf}
+\caption{The study connects lake data, the forest, three explanation methods, and a researcher's inspection decision. The earlier ICIMOD list supplies the classifier's training target. Forest outputs supply the target when fitting and testing the surrogate.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Hypotheses and their status}
+Table~\ref{tab:hypotheses} states the original hypotheses and the conditions that count against them. H1 compares two CART classifiers under the same size limit. H2 tests the surrogate against the forest. H3 concerns readers. H1 and H2 use counts pooled over all three spatial test rounds. The later growth experiment is exploratory.
+
+\begin{table}[H]\centering\small
+\caption{Original hypotheses, pass/fail criteria, and outcomes. Balanced accuracy and the fidelity measures are defined in Section~\ref{sec:metrics}.}\label{tab:hypotheses}
+\begin{tabularx}{\linewidth}{@{}p{0.07\linewidth}X@{}}\toprule
+ & Expectation and evidence against it \\\midrule
+H1 & The seven-input CART classifier beats the area-only CART classifier, both limited to eight leaves, on balanced accuracy. A tie or loss counts against it. \textbf{Not supported:} 68.0\% versus 71.6\%. \\
+H2 & The surrogate reaches both $\geq90\%$ balanced fidelity and $\geq90\%$ flag fidelity. Either failure rejects it. \textbf{Rejected:} 87.6\% and 77.4\%. \\
+H3 & Readers prefer the two-lake comparison and comprehend it better than a display of surrogate rules. Both outcomes must favor the comparison. \textbf{Unassessed:} no controlled format comparison. \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Related work and domain grounding}
+ICIMOD assesses lake characteristics, dam condition, source glaciers, and surrounding features. Size and expansion are part of that assessment \cite{icimod}. The Glacial Lake Observatory (GLO) instead provides annual mapped outlines for Nepal and transboundary catchments \cite{glo,glopaper}. In our study, these sources play different roles: GLO supplies measurements, while ICIMOD supplies the earlier list being reconstructed.
+
+A surrogate compresses the forest into a few rules. Its approximation must be checked against the forest's outputs. Input shuffling, also called permutation analysis, asks how decisions change when values of one input are reassigned among lakes \cite{permutation}. A two-lake comparison examines an observed pair with opposite forest decisions. These methods address global approximation, global reliance, and a local contrast respectively. We evaluate their different accounts using the same held-out forest decisions.
+
+\textbf{What the model should learn.} For this historical-list task, the model should recover relevant parts of ICIMOD's screening logic: lake size and growth, dam condition, source-glacier characteristics, and surrounding slopes \cite{icimod}. We expect its explanations to identify reliance on the available size and terrain measurements and to expose which domain criteria remain unmeasured. Size alone covers only part of that benchmark. Table~\ref{tab:domain} checks the three methods against it, separating the base explanation analyses from the exploratory growth experiment.
+
+\section{Data and label construction}
+The starting GLO inventory contains 3,152 lake outlines for 2024. ICIMOD's original list contains 47 lakes. We connect 32 of its lake IDs through the High Mountain Asia glacial lake inventory (Hi-MAG) 2015 polygons to unique 2024 outlines \cite{himag}. These are the study's listed lakes.
+
+The remaining 15 ICIMOD IDs have no exact counterpart in the adopted Hi-MAG ID crosswalk. Their locations are unresolved in this matching procedure, so we exclude comparison candidates within 1 km of their approximate locations. This avoids treating nearby candidates as ordinary comparisons while their identities remain uncertain.
+
+The study group, or \emph{cohort}, contains 32 listed lakes assigned $y=1$ and 859 unlisted lakes assigned $y=0$. Every one of the 891 records has all seven required inputs. The unlisted lakes are glacier-fed, have older mapped counterparts, and satisfy the overlap and exclusion rules recorded in the provenance file. The target is membership in the earlier list.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/study_map.pdf}
+\caption{Study-lake locations in Nepal's river systems and their transboundary catchments. Hollow outlines mark listed lakes; filled colors show held-out forest decisions.}
+\label{fig:map}
+\end{figure}
+
+\subsection{One lake row: sources, scales, and dates}
+Each row represents one lake. Lake IDs link the inventories and ICIMOD crosswalk. ERA5-Land supplies gridded climate estimates, and MODIS supplies satellite observations of nearby surface conditions. These raster grids do not carry lake IDs: their values are extracted spatially at each lake or its specified neighborhood. Table~\ref{tab:inputs} gives the source, period, unit, and meaning of every input.
+
+For example, Lake A in our comparison has mapped area 0.119 km$^2$, surrounding elevation 4,454 m, and mean air temperature about 5.00$^\circ$C. These different measurements are joined into one row. The forest uses the natural logarithm of area in km$^2$; we convert area thresholds back to km$^2$ when describing the surrogate.
+
+\begin{table*}[t]\centering\small
+\caption{The seven numbers in a lake record. Native grid sizes are approximate. Spatial averaging does not create finer-resolution observations. Sources: saved extraction code and dataset catalogs \cite{glo,rasters}.}\label{tab:inputs}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Input & Source and observation period & Where it is measured & Meaning and limitation \\\midrule
+Log area & GLO Sentinel-2 outline, 2024 & Mapped lake area, in km$^2$ & Natural log of area, not water volume. \\
+Elevation (m) & NASADEM, about 30 m grid; primarily the 2000 terrain surface & Mean in a 200 m band outside the lake & Surrounding terrain, not lake depth or measured water level. \\
+Slope ($^\circ$) & Derived from the same NASADEM grid & Mean slope in that 200 m band & Terrain context, not dam geometry or stability. \\
+Air temperature ($^\circ$C) & ERA5-Land, about 11 km grid; June--September, 2015--2024 & Mean 2 m air temperature at the lake location & Coarse climate context shared by lakes in one grid cell. \\
+Precipitation (mm/year) & ERA5-Land, 2015--2024 & Mean annual total at the lake location & Climate summary, not an extreme-rainfall trigger. \\
+Surface temperature ($^\circ$C) & MOD11A2 v6.1, about 1 km grid; June--September 2024 & Quality-filtered daytime surface temperature within 2 km of the lake point & Nearby surface conditions, not lake water temperature. \\
+Snow frequency (0--1) & MOD10A1 v6.1, about 500 m grid; May--November 2024 & Fraction of valid observations detecting snow, averaged within 2 km & Snow occurrence, not snow-water volume or meltwater discharge. \\\bottomrule
+\end{tabularx}
+\end{table*}
+
+The observations cover different periods, as Table~\ref{tab:inputs} shows. The earlier ICIMOD list primarily reflects 2015 imagery, while several inputs describe conditions through 2024. The listed lakes are also unevenly distributed: 27 in Koshi, three in Gandaki, and two in Karnali. Section~\ref{sec:limits} considers the implications of the date and geographic differences.
+
+Sixteen unlisted lakes lack a usable positive 2017 area, leaving 875 lakes for the paired-years experiment. The area-restricted experiment contains 705 lakes with 2024 area at least 0.02 km$^2$. Both subsets retain all 32 listed lakes.
+
+\section{Models and evaluation protocol}
+\subsection{Spatial separation and training samples}
+We use three spatial test rounds, also called \emph{folds}. Each round fits models on one group and tests a different group; every reported lake prediction comes from a model that was not fitted on that lake. The folds group 30 km spatial blocks and records linked to the same older lake ID. The test groups contain 293, 304, and 294 lakes, including 11, 11, and 10 listed lakes.
+
+Before fitting, we remove candidate training lakes sharing an ERA5 climate-grid cell with any test lake. Nearby lakes can have identical climate values, so this separation reduces leakage through shared observations. The counts follow two steps. Holding out the test group initially leaves 21, 21, and 22 listed candidates. Climate-cell removal excludes four listed candidates in each round, leaving 17, 17, and 18 for training.
+
+Within each basin, we keep the remaining listed lakes and sample up to three unlisted lakes per listed lake. The actual training samples therefore contain 68, 68, and 72 lakes. The test groups retain all their eligible lakes; reported scores are calculated on the full held-out groups rather than the smaller training samples.
+
+The primary forest is Earth Engine's SMILE Random Forest in JavaScript: 100 trees, minimum leaf population three, at most 32 leaves per tree, and seed 20261110 \cite{gee}. Unless qualified, \emph{forest} means this seven-input model. The CART classifier uses the same inputs, at most eight leaves, and minimum leaf population three.
+
+For comparison, we also fit an area-only CART classifier with the same eight-leaf limit, an area-only forest, and an area stump, a tree with just one split. An always-unflagged baseline provides an imbalance reference. Model settings are retained from the proposal rather than selected by searching held-out scores.
+
+\subsection{Accuracy and fidelity}\label{sec:metrics}
+\textbf{Prediction accuracy compares a classifier with the earlier list.} Recall is the share of listed lakes flagged. Precision is the share of flags that are listed lakes. Balanced accuracy gives equal weight to finding listed lakes and leaving unlisted lakes unflagged:
+\begin{equation}
+\mathrm{BA}=\tfrac12\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right).
+\end{equation}
+Here $TP$ and $FN$ count listed lakes found and missed; $TN$ and $FP$ count unlisted lakes left unflagged and flagged.
+
+\textbf{Fidelity compares the surrogate with the forest.} Overall fidelity counts all agreements. Flag fidelity is the proportion of forest flags reproduced by the surrogate. Balanced fidelity averages flag fidelity and the proportion of forest-unflagged decisions reproduced. Thus the reference changes from the earlier list to the forest, even though the averaging formula has the same form.
+
+The surrogate is fitted to forest outputs on training lakes only, with at most four leaves and minimum leaf population three. We compare its held-out outputs with the forest's and pool integer counts before calculating percentages. It passes H2 only if both balanced fidelity and flag fidelity reach 90\%. An always-unflagged surrogate scores 50\% balanced fidelity and zero flag fidelity.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/two_checks.pdf}
+\caption{Two questions on the same 891 held-out lakes. (A) compares the forest with listed/unlisted membership. (B) compares the surrogate with the forest. Green cells agree and orange cells disagree. Equal cell areas make the counts readable rather than representing their relative sizes.}
+\label{fig:checks}
+\end{figure*}
+
+\section{Screening results}
+\textbf{To find 17 listed lakes, the forest sends 62 lakes for inspection; the CART classifier sends 164.} Both find the same number of listed lakes, but the forest produces a much shorter review list. Its 62 flags consist of 17 listed lakes and 45 unlisted lakes. The CART classifier's 164 flags consist of 17 listed lakes and 147 unlisted lakes.
+
+\begin{table}[t]\centering\small
+\caption{Results on 891 held-out lakes. Listed found is out of 32. To inspect counts all flags, including listed and unlisted lakes. BA is balanced accuracy.}\label{tab:screening}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Model & \shortstack{Listed\\found} & \shortstack{To\\inspect} & BA (\%) \\\midrule
+\input{tables/screening_rows}
+\end{tabularx}
+\end{table}
+
+The forest's recall is \RFRecall\%, precision is 27.4\%, and balanced accuracy is \RFBA\%. The area stump finds 19 listed lakes among 106 flags and reaches 74.6\% balanced accuracy. It recovers more listed lakes while asking for more inspections than the forest. These counts show the sensitivity/workload trade-off directly.
+
+The seven-input CART classifier scores 68.0\% balanced accuracy, below the area-only CART classifier's 71.6\%. H1 is therefore not supported. The forest does exceed its area-only counterpart's 70.7\%, but the area stump prevents a general conclusion that additional inputs consistently improve screening.
+
+Ordinary accuracy hides the imbalance. The always-unflagged baseline matches 859 of 891 listed/unlisted labels, or 96.4\%, while finding none of the listed lakes. The forest's ordinary accuracy is 93.3\%. Recall and inspection counts therefore convey information that ordinary accuracy alone conceals.
+
+\section{Three explanation methods}
+\begin{table}[t]\centering\small
+\caption{Each explanation method addresses a different question.}\label{tab:methods}
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}X@{}}\toprule
+Method & Question and check \\\midrule
+Surrogate & Can a few tree rules reproduce forest decisions? Compare held-out outputs using overall fidelity, balanced fidelity, and flag fidelity. \\
+Input shuffling & Which inputs does the forest rely on across lakes? Reassign one input among test lakes and count changed decisions. \\
+Two-lake comparison & Why flag A while leaving a similar B unflagged? Display both outputs and their measured input differences. \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Surrogate fidelity}
+The surrogate agrees with the forest on 859/891 lakes, giving \FidelityOverall\% overall fidelity. However, it reproduces only 48 of the 62 forest flags. It misses 14 and adds 18 flags where the forest leaves a lake unflagged. Balanced fidelity is \FidelityBA\% and flag fidelity is \FidelityFlags\%; both fail the 90\% requirements, rejecting H2.
+
+\begin{samepage}
+\textbf{Why 96.4\% appears twice.} This is a numerical coincidence. The always-unflagged baseline matches 859 earlier-list labels; the surrogate matches 859 forest decisions. Both denominators are 891, but the reference answers and the sets of agreeing lakes differ.
+\end{samepage}
+
+The surrogate differs across rounds. Round 1 uses an area cutoff near 0.478 km$^2$. Round 2 uses a similar large-lake cutoff and a precipitation branch for some smaller lakes. Round 3 uses an area cutoff near 0.274 km$^2$ and tests surface temperature only on the larger-lake branch. Area recurs, while thresholds and additional conditions vary.
+
+Replaying exported rules reproduces all 891 CART classifier outputs with zero mismatches. An independent parser also reproduces the surrogate's exported outputs. This verifies the representation of each tree; the separate forest comparison above measures surrogate fidelity.
+
+\subsection{Input shuffling}
+Within each held-out round, we shuffle one input among lakes, keep the others fixed, and rerun the forest without retraining. Each input receives five fixed repetitions. We measure the fraction of decisions that change and the fraction of original forest flags retained. Counts are pooled across rounds for each repetition.
+
+Shuffling log area changes 10.4\% of all decisions, the largest effect, and retains only 17.1\% of original flags on average. Elevation and surrounding slope follow, changing about 3.2\% and 2.7\% of decisions. Snow frequency changes about 0.8\% (Figure~\ref{fig:permutation}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/permutation.pdf}
+\caption{Mean change in forest decisions after shuffling one input. Error bars show standard deviation over five repetitions. Greater change indicates greater forest reliance under this test.}
+\label{fig:permutation}
+\end{figure}
+
+Area matters to both the surrogate and the forest under shuffling. Elevation and surrounding slope also change forest decisions, although neither appears in the base surrogate. Conversely, a precipitation condition can appear in one surrogate while having a smaller global shuffling effect. Appearing in a surrogate rule and affecting many forest decisions are different properties.
+
+\subsection{An observed two-lake comparison}
+For each forest-flagged test lake, we select the nearest forest-unflagged lake in the same basin and round. Distance uses all seven inputs, standardized by the training means and standard deviations so that meters and degrees do not dominate by numerical scale. All 62 forest flags have a comparison lake. We retain every pair and display the closest pair under this fixed rule.
+
+Lake A is \texttt{GLO\_87.29674\_28.01237}; Lake B is \texttt{GLO\_87.29541\_28.00554}. Both are in Koshi and the third held-out round. Their standardized distance is 0.590. They share air-temperature and precipitation estimates and have similar elevation and slope. Both are unlisted lakes.
+
+\begin{table}[t]\centering\small
+\caption{The observed Lake A/B comparison. The final rows distinguish forest and surrogate decisions from list membership.}\label{tab:case}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Measurement or decision & Lake A & Lake B \\\midrule
+\input{tables/case_rows}
+\end{tabularx}
+\end{table}
+
+\textbf{Lake A makes the surrogate's failure concrete.} At 0.119 km$^2$, A is well below its round-3 surrogate's cutoff of about 0.274 km$^2$ (other rounds use about 0.48 km$^2$). The below-cutoff branch returns unflagged directly; the surface-temperature condition occurs only on the larger-lake branch. The forest flags A, a behavior the surrogate fails to capture. Both models leave B unflagged.
+
+\subsection{Where the methods disagree}
+\textbf{Forest reliance omitted by the surrogate.} Shuffling elevation and surrounding slope changes 3.2\% and 2.7\% of forest decisions, yet neither input appears in the base surrogate. The surrogate therefore leaves out measurable forest reliance.
+
+\textbf{A rule condition with a smaller global effect.} Precipitation appears in the round-2 surrogate, but shuffling it changes 1.3\% of decisions on average, compared with 10.4\% for area. A condition useful in one branch can have a smaller effect across all held-out lakes.
+
+\textbf{A local output disagreement.} For Lake A, the forest flags and the surrogate does not. The two-lake comparison makes this failure visible without ranking inputs across the whole study.
+
+These disagreements reflect both approximation error and different scopes: the surrogate compresses the forest into a global partition, shuffling averages reliance over the test lakes, and the comparison examines one local contrast. Their shared emphasis on size is partial agreement; it does not resolve the omissions checked against ICIMOD in Table~\ref{tab:domain}.
+
+\section{Growth and robustness checks}
+\subsection{Paired lake-growth experiment}
+The stakeholder interview motivated adding lake history. For 875 lakes with positive 2017 and 2024 area, we calculate total percentage growth:
+\begin{equation}
+g=100\left(\frac{A_{2024}}{A_{2017}}-1\right).
+\end{equation}
+This measures change over the whole interval. All 32 listed lakes remain. The three forests in Table~\ref{tab:growth} use the same paired-years cohort, folds, and selected training lakes within this experiment. The growth forest uses the seven inputs plus this growth measurement.
+
+\begin{table}[t]\centering\small
+\caption{Exploratory growth comparison on the same 875 lakes. Listed found is out of 32; to inspect counts all flags.}\label{tab:growth}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Forest inputs & \shortstack{Listed\\found} & \shortstack{To\\inspect} & BA (\%) \\\midrule
+\input{tables/growth_rows}
+\end{tabularx}
+\end{table}
+
+The seven-input forest and growth forest each flag 48 lakes. Adding growth changes the number of listed lakes found from 15 to 16 and unlisted flags from 33 to 32. Balanced accuracy increases by \GrowthDelta{} percentage points. This is an exploratory improvement of one listed lake at the same inspection workload.
+
+\subsection{Size restriction and spatial variation}
+Following ICIMOD's domain size screen \cite{icimod}, we repeat the study on lakes at least 0.02 km$^2$ in 2024. This removes 186 unlisted lakes and leaves 705 cases. Models are refitted with the same fold and climate-cell-removal procedure. The forest finds 13 listed lakes, flags 46 lakes in total, and reaches 67.9\% balanced accuracy.
+
+The surrogate reproduces only 18 of these 46 forest flags, giving 39.1\% flag fidelity. Table~\ref{tab:robust} compares the three cohorts. In every row, the surrogate explains a seven-input forest. The paired-years row refers to the seven-input forest from Table~\ref{tab:growth}, not the growth forest.
+
+\begin{table}[t]\centering\small
+\caption{Surrogate fidelity (\%) to the seven-input forest fitted on each cohort. The paired-years row evaluates the seven-input forest on 875 lakes; growth is not an input to that row's target model.}\label{tab:robust}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Cohort & \shortstack{Overall\\fidelity} & \shortstack{Balanced\\fidelity} & \shortstack{Flag\\fidelity} \\\midrule
+\input{tables/fidelity_rows}
+\end{tabularx}
+\end{table}
+
+Across-round recurrence of surrogate rules and the size-restricted rerun are the proposal's robustness tests. Both reveal variation in the fitted surrogate rather than a single consistently faithful set of rules.
+
+\subsection{Constructed climate-input shifts}
+We add 1$^\circ$C to air temperature, multiply precipitation by 1.10, and apply both changes to the base inputs. Other values and fitted models remain fixed. These shifts change nine, four, and ten forest decisions respectively. Flag fidelity is 76.1\%, 80.0\%, and 77.3\%, so the surrogate remains below its fixed requirement in all three checks. Full counts are saved in the shift export.
+
+\section{Stakeholder evidence and usefulness}
+The available record is one joint interview with two engineering researchers, Anik Das and Madan Chhetri, summarized in the November 11 decision log. Both wanted to see lake-area histories before choosing a lake for inspection. They also discussed temperature, rainfall, terrain, settlements, and human verification. This feedback motivated the paired-years growth experiment and temporal context in the comparison display.
+
+The interview establishes information needs. H3 remains unassessed because the available evidence contains no controlled comparison of format preference and comprehension. A joint discussion with two researchers is not two independent format tests.
+
+The prepared follow-up keeps forest outputs and lake measurements identical across displays. Participants see surrogate rules and the two-lake comparison in alternating order. After each, they explain the flag, identify what the display supports, and say what they would inspect next. Preference is collected after both displays, with answers recorded individually. Each display includes the measured surrogate error, so reader judgments are based on the explanation actually evaluated.
+
+\section{Failed or abandoned explanations}
+\textbf{CART replay as forest faithfulness.} The exact replay checks the exported CART classifier. It is retained as a representation check, after abandoning it as evidence that the surrogate explains the forest.
+
+\textbf{The surrogate as a faithful global account.} The surrogate fails both original requirements. We retain the failure and the missed/added flag counts rather than changing the pass marks, increasing its size, or replacing the criteria with overall fidelity.
+
+\textbf{Extra inputs as an assumed improvement.} The seven-input CART classifier loses to the matched area-only CART classifier. The forest and area stump have different inspection workloads. These results, and the small exploratory growth gain, replace the assumption that a richer input set must perform better.
+
+\textbf{Interview needs as demonstrated usefulness.} Requests for lake history and terrain informed the study. A claim that the two-lake format improves reader understanding awaits the planned follow-up.
+
+\section{Reproducibility checks}
+An earlier forest run found 17 listed lakes while a later audit found 13. A lake-by-lake comparison confirmed identical inputs, labels, and folds for all 891 cases. A controlled diagnostic showed that reversing the order of cohort filters changed the selected training lakes. Running both constructions reproduced their respective outputs; repeated fits on each fixed sample had zero disagreements.
+
+We restore the original construction as the primary run and reproduce every archived forest, CART classifier, and area-stump test prediction. The platform's underlying mechanism was not established. This is why the package saves the actual training identities as well as a random seed.
+
+All reported metrics are recomputed from complete per-lake outputs. Three inconsistent aggregate-export rows are retained but excluded as authorities. Saved Earth Engine classifier assets failed a baseline reload check, so they are quarantined and the proposed area-swap demonstration is withheld. The README and decision log retain the full diagnostic record. A separately sampled scikit-learn implementation remains supplementary.
+
+\section{Discussion and limitations}\label{sec:limits}
+The forest identifies 17 listed lakes among 62 flags. Its surrogate is easy to display, yet misses 14 of those flags and fails the fixed faithfulness requirements. Input shuffling and Lake A show behavior absent from the surrogate. The results support retaining forest outputs, surrogate errors, and the measured lake context together.
+
+\begin{table*}[t]\centering\small
+\caption{Domain check against key ICIMOD screening criteria (Section 3.5.1 and Figure 3.2 of \cite{icimod}). Method columns describe the base seven-input analysis. Growth is measured only in the separate exploratory experiment.}\label{tab:domain}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+ICIMOD criterion & Do we measure it? & Surrogate & Input shuffling & Two-lake comparison \\\midrule
+Size & Yes: 2024 area, entered as log area. & Used in every round. & Largest effect: 10.4\% of decisions change. & Used in matching and displayed: 0.119 versus 0.062 km$^2$. \\
+Growth & Only exploratory: 2017--2024 area change on 875 lakes. & Not in the base surrogate. & Not shuffled. & Not in base matching or display. \\
+Dam & No direct dam geometry, material, or condition measurement. & Unavailable. & Unavailable. & Unavailable. \\
+Glacier & No direct glacier distance, slope, or impact-path measurement. & Unavailable. & Unavailable. & Unavailable. \\
+Surrounding slopes & Partial: mean terrain slope in a 200 m band. & Omitted. & Used: 2.7\% of decisions change. & Used in matching and displayed: 19.85$^\circ$ versus 19.96$^\circ$. \\\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Domain check against ICIMOD.} Table~\ref{tab:domain} shows agreement with the size component of the benchmark, but incomplete domain coverage. The surrogate omits the measured slope information that changes forest decisions. Growth enters a separate forest experiment, not these base explanations. None of the methods can recover the missing direct dam and glacier evidence; snow frequency supplies context rather than glacier geometry. The explanations therefore support only part of ICIMOD's screening logic.
+
+\textbf{What the labels establish.} Listed lakes are geometric matches to an earlier assessment, awaiting specialist crosswalk review. Unlisted lakes are not verified safe, and a flag on an unlisted lake is not automatically a physical false alarm. The scores measure reconstruction of that earlier list, not current outburst probability. Later measurements and an earlier list also describe different dates.
+
+\textbf{What the explanations establish.} Input shuffling and an observed lake pair describe fitted model behavior; neither identifies a physical cause of an outburst. Several inputs differ between A and B, so the comparison does not isolate which input caused the forest's difference. Shuffling can disrupt correlations and create implausible combinations. The fixed temperature and rainfall shifts are model sensitivities, not climate projections or flood simulations. The size and growth comparisons include cohort changes and refitting, so their differences are not isolated causal effects.
+
+\textbf{What limits transfer and action.} Only 32 listed lakes are available and most are in Koshi. One lake changes listed-lake recall by 3.125 percentage points. Spatial separation reduces some leakage but does not remove every spatial dependence. Dam stability, glacier geometry, trigger processes, and downstream exposure remain unmeasured. The available interview identifies requested context rather than improved understanding.
+
+The study therefore supports a clear explanation result: the surrogate is insufficiently faithful under the stated criteria. Operational screening and improved reader decisions require additional domain and stakeholder evidence.
+
+\section*{Reproducibility}
+The package includes frozen inputs, training identities, per-lake outputs, rules, scripts, figures, verification records, and editable LaTeX.
+
+
+\balance
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{rounce} D. R. Rounce et al., A new remote hazard and risk assessment framework for glacial lakes in the Nepal Himalaya, \emph{Hydrol. Earth Syst. Sci.}, vol. 20, pp. 3455--3475, 2016. \url{https://doi.org/10.5194/hess-20-3455-2016}.
+\bibitem{icimod} S. R. Bajracharya et al., \emph{Glacial-lake inventory and identification of potentially dangerous lakes in the Koshi, Gandaki, and Karnali basins}. ICIMOD, 2020. \url{https://doi.org/10.53055/ICIMOD.773}.
+\bibitem{glo} L. Rawlins et al., \emph{Glacial Lake Observatory, 2017--2024}, dataset v2, 2026. \url{https://doi.org/10.5281/zenodo.19370146}.
+\bibitem{glopaper} L. Rawlins et al., ``Glacial Lake Observatory: annual dataset of glacial lakes in Nepal and transboundary catchments,'' \emph{Earth Syst. Sci. Data}, vol. 18, 2026. \url{https://essd.copernicus.org/articles/18/5143/2026/}.
+\bibitem{himag} F. Chen et al., \emph{High Mountain Asia glacial lake inventory, 2008--2017}, dataset v3. \url{https://doi.org/10.5281/zenodo.4275164}.
+\bibitem{lipton} P. Lipton, ``Contrastive explanation,'' \emph{Royal Institute of Philosophy Supplements}, vol. 27, pp. 247--266, 1990. \url{https://doi.org/10.1017/S1358246100005130}.
+\bibitem{breiman} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. \url{https://doi.org/10.1023/A:1010933404324}.
+\bibitem{permutation} scikit-learn developers, ``Permutation feature importance,'' documentation, accessed Nov. 27, 2026. \url{https://scikit-learn.org/stable/modules/permutation_importance.html}.
+\bibitem{gee} Google, ``Earth Engine SMILE Random Forest reference,'' documentation, accessed Nov. 27, 2026. \url{https://developers.google.com/earth-engine/apidocs/ee-classifier-smilerandomforest}.
+\bibitem{rasters} NASA and ECMWF, NASADEM, ERA5-Land monthly, MOD11A2 v6.1, and MOD10A1 v6.1. Earth Engine dataset catalog. \url{https://developers.google.com/earth-engine/datasets}.
+\end{thebibliography}
+\end{document}

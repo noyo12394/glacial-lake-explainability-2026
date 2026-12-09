@@ -1,0 +1,10 @@
+|--- elevation_m <= 4812.575439
+|   |--- log_area <= -1.622789
+|   |   |--- modis_lst_c <= 10.311521
+|   |   |   |--- class: 0
+|   |   |--- modis_lst_c >  10.311521
+|   |   |   |--- class: 0
+|   |--- log_area >  -1.622789
+|   |   |--- class: 1
+|--- elevation_m >  4812.575439
+|   |--- class: 0

@@ -1,0 +1,10 @@
+|--- log_area <= -2.063384
+|   |--- class: 0
+|--- log_area >  -2.063384
+|   |--- surround_slope_deg <= 15.050206
+|   |   |--- class: 0
+|   |--- surround_slope_deg >  15.050206
+|   |   |--- modis_snow_freq <= 0.482656
+|   |   |   |--- class: 1
+|   |   |--- modis_snow_freq >  0.482656
+|   |   |   |--- class: 1

@@ -1,0 +1,103 @@
+{
+  "case": {
+    "fold": 2,
+    "lake_A": "GLO_87.29674_28.01237",
+    "lake_B": "GLO_87.29541_28.00554",
+    "basin": "Koshi",
+    "standardized_distance": 0.5897631868425074,
+    "A_RF": 1,
+    "B_RF": 0,
+    "A_surrogate": 0,
+    "B_surrogate": 0,
+    "A_historical": 0,
+    "B_historical": 0,
+    "A_log_area": -2.1269691640132105,
+    "B_log_area": -2.780628663092145,
+    "A_elevation_m": 4454.075380841334,
+    "B_elevation_m": 4469.602803241791,
+    "A_surround_slope_deg": 19.853411745768145,
+    "B_surround_slope_deg": 19.955016964752357,
+    "A_warm_temp_c": 4.995793836706525,
+    "B_warm_temp_c": 4.995793836706525,
+    "A_annual_precip_mm": 1900.1567702781529,
+    "B_annual_precip_mm": 1900.1567702781529,
+    "A_modis_lst_c": 15.355712370670297,
+    "B_modis_lst_c": 15.043577873640718,
+    "A_modis_snow_freq": 0.2037705010663834,
+    "B_modis_snow_freq": 0.2572477807087828,
+    "A_area_km2": 0.119198016568753,
+    "B_area_km2": 0.061999518314255,
+    "A_latitude": 28.012502934563702,
+    "B_latitude": 28.005523919125384,
+    "A_longitude": 87.29675616749822,
+    "B_longitude": 87.2953078533874
+  },
+  "sampling_diagnosis": [
+    {
+      "fold": 0,
+      "n_original": 68,
+      "n_audit": 68,
+      "original_only": 37,
+      "audit_only": 37,
+      "shared": 31
+    },
+    {
+      "fold": 1,
+      "n_original": 68,
+      "n_audit": 68,
+      "original_only": 42,
+      "audit_only": 42,
+      "shared": 26
+    },
+    {
+      "fold": 2,
+      "n_original": 72,
+      "n_audit": 72,
+      "original_only": 40,
+      "audit_only": 40,
+      "shared": 32
+    }
+  ],
+  "base_forest": {
+    "study": "base",
+    "fold": "pooled",
+    "target": "match_y",
+    "prediction": "rf_original",
+    "tn": 814.0,
+    "fp": 45.0,
+    "fn": 15.0,
+    "tp": 17.0,
+    "target_0": 859.0,
+    "target_1": 32.0,
+    "agreement": 0.9326599326599326,
+    "agreement_on_target_0": 0.9476135040745053,
+    "agreement_on_target_1": 0.53125,
+    "balanced_agreement": 0.7394317520372526,
+    "precision": 0.27419354838709675
+  },
+  "surrogate": {
+    "study": "base",
+    "fold": "pooled",
+    "target": "rf_original",
+    "prediction": "rf_surrogate",
+    "tn": 811.0,
+    "fp": 18.0,
+    "fn": 14.0,
+    "tp": 48.0,
+    "target_0": 829.0,
+    "target_1": 62.0,
+    "agreement": 0.9640852974186308,
+    "agreement_on_target_0": 0.9782870928829915,
+    "agreement_on_target_1": 0.7741935483870968,
+    "balanced_agreement": 0.8762403206350442,
+    "precision": 0.7272727272727273
+  },
+  "verification": {
+    "base_predictions_match_original_export": true,
+    "cart_replay_mismatches": 0,
+    "excluded_inconsistent_raw_aggregate_rows": 3,
+    "all_three_cohorts_reconciled_to_per_lake_predictions": true,
+    "no_training_test_lake_climate_or_block_overlap": true,
+    "all_62_observed_foil_pairs_have_opposite_exported_RF_decisions": true
+  }
+}

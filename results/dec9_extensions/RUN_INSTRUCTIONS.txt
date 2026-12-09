@@ -1,0 +1,43 @@
+TASK A: COMPLETE
+The archived base-run summary is in pairs_all62.csv, pairs_summary.csv,
+pairs_largest_difference.png. task_a_validation.json records the checks.
+Source fold 0/1/2 is displayed as fold 1/2/3; both are retained in the CSV.
+Raw deltas use A minus B. SDs use the original population-SD convention.
+surrogate_flags_A follows the requested A-only count; the additional
+surrogate_reproduces_both_decisions also requires B to be unflagged.
+
+TASK B: PREPARED; REPRODUCTION GATE NOT YET RUN
+The Mac must be unlocked to use the signed-in Safari Earth Engine editor.
+After unlocking, continue direct execution.
+
+Manual fallback, if needed:
+1. Open Earth Engine Code Editor and create a NEW script named
+   dec9_seed_variability. Do not replace or run the archived original script.
+2. Paste the entire contents of dec9_seed_variability.js into that new script
+   and run it. This is the ready script with all 891 archived decisions and
+   the three archived training-ID sets embedded. Do not paste the .template.js.
+3. Read REPRODUCTION_GATE_JSON in the Console. A failed gate or an execution
+   error stops the script before any variant or export is created. Report the
+   exact error. Do not change thresholds or settings to force a pass.
+4. Only after GATE PASS, start the 21 CSV export tasks (base + 20 seeds) in
+   Tasks. Destination: Google Drive folder dec9_extensions. Each CSV has
+   prediction, training, rules, and metric rows identified by record_type.
+5. Download the CSVs into this directory's exports/ subdirectory. Do not
+   replace archived outputs. Expected filenames:
+   dec9_sampling_base_20261110.csv
+   dec9_sampling_variant_20261201.csv through
+   dec9_sampling_variant_20261220.csv
+6. From this directory, run:
+   python3 summarize_runs.py
+   Or use Python with matplotlib installed from requirements_extensions.txt.
+   The processor checks all expected exports and the gate before writing
+   runs_metrics.csv, runs_summary.csv, runs_surrogate_conditions.csv,
+   per_run_predictions/*.csv, training_samples/*.csv, reproduction_gate.json,
+   and runs_dot_plot.png. These results do not exist yet.
+
+Rebuilding the ready JS is unnecessary. Its builder refuses to overwrite it.
+If rebuilding in a fresh copy is necessary, run:
+python3 build_ee_script.py --archive archive_predictions_snapshot.csv --training training_reference_snapshot.csv
+Both recovered references must match the SHA256 hashes recorded in Task A.
+
+No classifier assets are loaded or exported. No sharing or permissions are changed.

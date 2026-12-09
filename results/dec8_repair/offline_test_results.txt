@@ -1,0 +1,16 @@
+PASS archived complete records reproduce all required counts
+PASS record order cannot create false mismatches
+PASS a single changed forest decision fails the gate
+PASS one missing lake fails even when all remaining predictions agree
+PASS a duplicate lake cannot replace a missing lake
+PASS changed measurements fail independently of prediction agreement
+PASS training/test climate-cell overlap is rejected
+PASS changed training identities fail
+PASS malformed snapshot fails closed
+PASS incomplete or duplicate folds fail
+PASS failed base creates zero variants and zero exports
+PASS gate-only mode evaluates and exports the base only
+PASS successful gating follows exactly the 20 registered seeds
+PASS invalid variant stops subsequent execution and export
+PASS export uses the exact validated records
+{"passed":15,"fixture":"archived records; not a cloud rerun"}

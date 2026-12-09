@@ -1,0 +1,4 @@
+experiment,fold,train_pool,train_n,train_positive,test_n,test_positive
+growth_paired,0,506,68,17,289,11
+growth_paired,1,502,68,17,297,11
+growth_paired,2,506,72,18,289,10

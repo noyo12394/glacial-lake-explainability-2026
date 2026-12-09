@@ -1,0 +1,31 @@
+[
+  {
+    "fold": 0,
+    "used_features": [
+      "log_area",
+      "surround_slope_deg"
+    ],
+    "rules": "|--- log_area <= -0.717463\n|   |--- class: 0\n|--- log_area >  -0.717463\n|   |--- surround_slope_deg <= 20.056584\n|   |   |--- class: 0\n|   |--- surround_slope_deg >  20.056584\n|   |   |--- class: 1\n",
+    "leaves": 3
+  },
+  {
+    "fold": 1,
+    "used_features": [
+      "log_area",
+      "elevation_m",
+      "modis_lst_c"
+    ],
+    "rules": "|--- elevation_m <= 4812.575439\n|   |--- log_area <= -1.622789\n|   |   |--- modis_lst_c <= 10.311521\n|   |   |   |--- class: 0\n|   |   |--- modis_lst_c >  10.311521\n|   |   |   |--- class: 0\n|   |--- log_area >  -1.622789\n|   |   |--- class: 1\n|--- elevation_m >  4812.575439\n|   |--- class: 0\n",
+    "leaves": 4
+  },
+  {
+    "fold": 2,
+    "used_features": [
+      "log_area",
+      "surround_slope_deg",
+      "modis_snow_freq"
+    ],
+    "rules": "|--- log_area <= -2.063384\n|   |--- class: 0\n|--- log_area >  -2.063384\n|   |--- surround_slope_deg <= 15.050206\n|   |   |--- class: 0\n|   |--- surround_slope_deg >  15.050206\n|   |   |--- modis_snow_freq <= 0.482656\n|   |   |   |--- class: 1\n|   |   |--- modis_snow_freq >  0.482656\n|   |   |   |--- class: 1\n",
+    "leaves": 4
+  }
+]

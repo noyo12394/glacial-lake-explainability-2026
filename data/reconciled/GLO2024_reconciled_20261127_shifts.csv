@@ -1,0 +1,10 @@
+system:index,agreement,agreement_on_target_0,agreement_on_target_1,balanced_agreement,flips,fn,fold,fp,precision,prediction,study,target,target_0,target_1,tn,tp,.geo
+0,0.9726962457337884,0.9893238434163701,0.5833333333333334,0.7863285883748518,0,5,0,3,0.7,surrogate_shifted,air_plus_1C,rf_shifted,281,12,278,7,"{""type"":""MultiPoint"",""coordinates"":[]}"
+1,0.9761092150170648,0.9893617021276596,0.6363636363636364,0.812862669245648,1,4,0,3,0.7,surrogate_shifted,rain_plus_10pct,rf_shifted,282,11,279,7,"{""type"":""MultiPoint"",""coordinates"":[]}"
+2,0.9761092150170648,0.9893617021276596,0.6363636363636364,0.812862669245648,1,4,0,3,0.7,surrogate_shifted,combined,rf_shifted,282,11,279,7,"{""type"":""MultiPoint"",""coordinates"":[]}"
+3,0.9868421052631579,0.9896193771626297,0.9333333333333333,0.9614763552479815,1,1,1,3,0.8235294117647058,surrogate_shifted,air_plus_1C,rf_shifted,289,15,286,14,"{""type"":""MultiPoint"",""coordinates"":[]}"
+4,0.9868421052631579,0.9896193771626297,0.9333333333333333,0.9614763552479815,1,1,1,3,0.8235294117647058,surrogate_shifted,rain_plus_10pct,rf_shifted,289,15,286,14,"{""type"":""MultiPoint"",""coordinates"":[]}"
+5,0.9868421052631579,0.9896193771626297,0.9333333333333333,0.9614763552479815,1,1,1,3,0.8235294117647058,surrogate_shifted,combined,rf_shifted,289,15,286,14,"{""type"":""MultiPoint"",""coordinates"":[]}"
+6,0.935374149659864,0.9645669291338582,0.75,0.8572834645669292,8,10,2,9,0.7692307692307693,surrogate_shifted,air_plus_1C,rf_shifted,254,40,245,30,"{""type"":""MultiPoint"",""coordinates"":[]}"
+7,0.935374149659864,0.9538461538461539,0.7941176470588235,0.8739819004524887,2,7,2,12,0.6923076923076923,surrogate_shifted,rain_plus_10pct,rf_shifted,260,34,248,27,"{""type"":""MultiPoint"",""coordinates"":[]}"
+8,0.935374149659864,0.9645669291338582,0.75,0.8572834645669292,8,10,2,9,0.7692307692307693,surrogate_shifted,combined,rf_shifted,254,40,245,30,"{""type"":""MultiPoint"",""coordinates"":[]}"

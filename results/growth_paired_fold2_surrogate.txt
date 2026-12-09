@@ -1,0 +1,10 @@
+|--- log_area <= -1.045203
+|   |--- log_area <= -2.026114
+|   |   |--- class: 0
+|   |--- log_area >  -2.026114
+|   |   |--- class: 0
+|--- log_area >  -1.045203
+|   |--- annual_precip_mm <= 965.305756
+|   |   |--- class: 0
+|   |--- annual_precip_mm >  965.305756
+|   |   |--- class: 1

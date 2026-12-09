@@ -1,0 +1,4 @@
+2026-12-03 America/New_York: resumed after user unlocked the Mac.
+Opened the ready script as local plain text, copied it into the blank Earth Engine editor, saved NEW script users/noyonica123chatterjee/SolidGrids_India_250m/dec9_seed_variability, and clicked Run.
+Observed Console: Reproduction gate running. No variants have been created.
+Cloud result pending; no pass or failure claimed yet.

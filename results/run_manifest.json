@@ -1,0 +1,54 @@
+{
+  "run_id": "local_v1_20261127",
+  "source_sha256": "076dcbb39c1e34b6785d7fd4fb959db8bb347e68e45c2ccd8317eae80821d2a1",
+  "seed": 20261110,
+  "n": 891,
+  "n_listed": 32,
+  "n_growth": 875,
+  "n_size_002": 705,
+  "features": [
+    "log_area",
+    "elevation_m",
+    "surround_slope_deg",
+    "warm_temp_c",
+    "annual_precip_mm",
+    "modis_lst_c",
+    "modis_snow_freq"
+  ],
+  "training_selection": "SHA256(seed|lake_uid), 3 comparisons per positive within basin",
+  "backend": "scikit-learn; separately versioned follow-up, not SMILE reproduction",
+  "rf": {
+    "trees": 100,
+    "min_leaf": 3,
+    "max_leaves": 32,
+    "max_features": 2,
+    "bootstrap": true,
+    "max_samples": 0.5
+  },
+  "cart": {
+    "max_leaves": 8,
+    "min_leaf": 3
+  },
+  "surrogate": {
+    "max_leaves": 4,
+    "min_leaf": 3
+  },
+  "fidelity_thresholds": {
+    "balanced_agreement": 0.9,
+    "agreement_on_flagged": 0.9
+  },
+  "permutation_repeats": 20,
+  "python": "3.11.7",
+  "numpy": "1.26.4",
+  "pandas": "2.1.4",
+  "sklearn": "1.4.2",
+  "joblib": "1.2.0",
+  "safeguards": [
+    "unique test IDs",
+    "no train/test ID, climate-cell, spatial-block or prior-ID overlap",
+    "input-order invariant training manifests",
+    "identical repeated RF fits",
+    "archive metric reconciliation",
+    "all contrastive decisions re-evaluated"
+  ]
+}

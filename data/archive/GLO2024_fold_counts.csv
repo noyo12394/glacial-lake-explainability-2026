@@ -1,0 +1,4 @@
+system:index,fold,test_positive,test_unlisted,train_pool_after_era_cell_purge,train_positive,train_unlisted,.geo
+0,0,11,282,513,17,51,"{""type"":""MultiPoint"",""coordinates"":[]}"
+1,1,11,293,510,17,51,"{""type"":""MultiPoint"",""coordinates"":[]}"
+2,2,10,284,515,18,54,"{""type"":""MultiPoint"",""coordinates"":[]}"

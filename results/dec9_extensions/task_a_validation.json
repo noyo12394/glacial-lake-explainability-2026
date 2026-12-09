@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "n_pairs": 62,
+  "closest_pair": {
+    "lake_A": "GLO_87.29674_28.01237",
+    "lake_B": "GLO_87.29541_28.00554",
+    "basin": "Koshi",
+    "fold": 3,
+    "fold_zero_based": 2,
+    "standardized_distance": 0.5897631868425075,
+    "largest_difference_input": "log_area",
+    "A_listed": 0,
+    "B_listed": 0,
+    "A_RF": 1,
+    "B_RF": 0,
+    "A_surrogate": 0,
+    "B_surrogate": 0,
+    "surrogate_flags_A": false,
+    "surrogate_reproduces_both_decisions": false,
+    "A_area_larger_than_B": true,
+    "identical_air_temperature_and_precipitation": true,
+    "same_era_cell": true,
+    "A_era_cell": "2673.500000_620.500000",
+    "B_era_cell": "2673.500000_620.500000",
+    "surrogate_root_log_area_cutoff": -1.29532,
+    "surrogate_root_area_cutoff_km2": 0.2738102310369344,
+    "A_area_below_root_cutoff": true,
+    "A_area_km2": 0.119198016568753,
+    "B_area_km2": 0.061999518314255,
+    "delta_area_km2_A_minus_B": 0.057198498254498006,
+    "A_log_area": -2.1269691640132105,
+    "B_log_area": -2.780628663092145,
+    "delta_log_area_A_minus_B": 0.6536594990789344,
+    "standardized_delta_log_area_A_minus_B": 0.4158585675342478,
+    "A_elevation_m": 4454.075380841334,
+    "B_elevation_m": 4469.602803241791,
+    "delta_elevation_m_A_minus_B": -15.527422400456999,
+    "standardized_delta_elevation_m_A_minus_B": -0.04741165087438178,
+    "A_surround_slope_deg": 19.853411745768142,
+    "B_surround_slope_deg": 19.955016964752353,
+    "delta_surround_slope_deg_A_minus_B": -0.10160521898421138,
+    "standardized_delta_surround_slope_deg_A_minus_B": -0.018984793273622128,
+    "A_warm_temp_c": 4.995793836706525,
+    "B_warm_temp_c": 4.995793836706525,
+    "delta_warm_temp_c_A_minus_B": 0.0,
+    "standardized_delta_warm_temp_c_A_minus_B": 0.0,
+    "A_annual_precip_mm": 1900.1567702781526,
+    "B_annual_precip_mm": 1900.1567702781526,
+    "delta_annual_precip_mm_A_minus_B": 0.0,
+    "standardized_delta_annual_precip_mm_A_minus_B": 0.0,
+    "A_modis_lst_c": 15.355712370670297,
+    "B_modis_lst_c": 15.043577873640718,
+    "delta_modis_lst_c_A_minus_B": 0.31213449702957874,
+    "standardized_delta_modis_lst_c_A_minus_B": 0.12265509648296662,
+    "A_modis_snow_freq": 0.20377050106638342,
+    "B_modis_snow_freq": 0.25724778070878285,
+    "delta_modis_snow_freq_A_minus_B": -0.05347727964239943,
+    "standardized_delta_modis_snow_freq_A_minus_B": -0.3965220153477882
+  },
+  "all_pairs_match_archived_export": true,
+  "sd_definition": "population SD (ddof=0), matching original StandardScaler",
+  "fold_numbering": "fold is 1-based; fold_zero_based preserves source fold",
+  "cutoff_definition": "root log_area threshold from exported SMILE text; exp(threshold) in km2; exported precision retained",
+  "sources": {
+    "snapshot": {
+      "path": "./data/archive/GLO2024_inputs_snapshot_20261127.csv",
+      "sha256": "961e83f842c67367227fd8c70dacbb2c30c84b1c13b31fedcb0fe70e97bd1643"
+    },
+    "fold_counts": {
+      "path": "./data/archive/GLO2024_fold_counts.csv",
+      "sha256": "f03fec869e56e072d19aa7642ccbbd05b0ef52b92a4d4539a32e37b8aeea0712"
+    },
+    "predictions": {
+      "path": "./data/reconciled/GLO2024_reconciled_20261127_predictions_complete.csv",
+      "sha256": "de7ee34d561240c1114d81d94a1e978f377ac6dda172565d349b3cc148ec02f0"
+    },
+    "training": {
+      "path": "./data/reconciled/GLO2024_reconciled_20261127_training.csv",
+      "sha256": "5b42730e747896b050b250317465da5cc46d9aaeba8daa7e0b0f1d02f8a4ded2"
+    },
+    "rules": {
+      "path": "./data/reconciled/GLO2024_reconciled_20261127_rules.csv",
+      "sha256": "da00ff229429b993dd620ffa5f6666bc516d52fe1cd5a9c899e180bfa5dfe722"
+    },
+    "archive": {
+      "path": "./data/archive/GLO2024_out_of_fold_predictions.csv",
+      "sha256": "d4fd17712fd68b080ab507a9b90ad988819a7f09b201e1c4018c9772cac4f0c7"
+    },
+    "pairs": {
+      "path": "./results/gee/contrastive_pairs.csv",
+      "sha256": "b6a97aa36054cacccb1a32a9dd51c6e5fa297c5749f2a55916e898a852e5db20"
+    }
+  }
+}

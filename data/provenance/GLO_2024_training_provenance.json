@@ -1,0 +1,371 @@
+{
+  "prepared": "2026-11-10",
+  "source": "https://zenodo.org/records/19370146",
+  "paper": "https://essd.copernicus.org/articles/18/5143/2026/",
+  "observations": "GLO Sentinel-2 annual outlines, May-November 2024 mosaics",
+  "source_file_sha256": "4bdf3a6d148329f39eb0f2ad1f5bfb3790ceff494ae83c049e75dbdca02040af",
+  "source_to_output_fields": {
+    "GLO_ID": "lake_uid",
+    "COUNTRY": "country",
+    "BASIN": "basin",
+    "AREA_YEAR": "obs_year",
+    "AREA": "area_km2",
+    "AREA_UNCERTAINTY": "area_unc",
+    "PERIMETER": "perim_km",
+    "CONNECTIVITY": "connect",
+    "TS_OUTLIER": "ts_outlier"
+  },
+  "records": 3152,
+  "glacier_fed": 1864,
+  "retained_pdgl_geometric_matches": 32,
+  "eligible_records": 891,
+  "eligible_unlisted_comparisons": 859,
+  "fold_counts": {
+    "0": {
+      "unlisted_comparisons": 282,
+      "matched_retained_pdgl": 11
+    },
+    "1": {
+      "unlisted_comparisons": 293,
+      "matched_retained_pdgl": 11
+    },
+    "2": {
+      "unlisted_comparisons": 284,
+      "matched_retained_pdgl": 10
+    }
+  },
+  "target": "match_y: retained historical ICIMOD PDGL membership crosswalk, NOT observed 2024 danger or GLOF occurrence",
+  "class_0": "Unlisted older-mapped glacier-fed comparison lakes; positive-unlabelled assumption, NOT reviewed ICIMOD negative labels or confirmed safe lakes.",
+  "class_1": "32 retained historical PDGL candidates mapped through exact Hi-MAG IDs and unique high-overlap GLO 2024 polygon matches; expert review pending.",
+  "review_y": "-1 for every row. The default script explicitly trains a weak-label exploratory baseline on match_y, never on review_y.",
+  "comparison_eligibility": "Glacier-fed, Hi-MAG 2015 overlap IoU >=0.25, not a retained/excluded old PDGL ID, outside 1 km of the 15 excluded approximate ID points, no overlap with the retained old positive polygons unless its winning positive match.",
+  "excluded_id_policy": "The 15 previously excluded IDs are not reinstated. Their 1 km vicinity is quarantined from comparison training. This is a heuristic, not a verified excluded-lake crosswalk.",
+  "fold_method": "Three fixed label-stratified 30 km EPSG:32645 spatial-block folds; groups merged when sharing an older lake ID. Seed 20261110. No model results used.",
+  "validation_limit": "Spatially held-out weak-label reconstruction only. All predictors describe conditions through 2024. No chronological forecast or independent 2024 hazard validation is provided.",
+  "growth_note": "grow_km2y is (2024 source area minus 2017 source area)/7, null when 2017 missing. Retained for inspection, not a default model predictor.",
+  "geometry_repairs": 0,
+  "license": "GLO CC BY 4.0 per source README; cite both GLO and ICIMOD when using this derived crosswalk.",
+  "crosswalk": [
+    {
+      "icimod_id": "GL080387E30445N",
+      "glo_id": "GLO_80.38782_30.44543",
+      "overlap_iou": 0.6930179007033693,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9608608392309888,
+      "new_polygon_covered_fraction": 0.7131493937526753,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL082673E29802N",
+      "glo_id": "GLO_82.67398_29.80252",
+      "overlap_iou": 0.5742147574533739,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9454724231606075,
+      "new_polygon_covered_fraction": 0.5938819236882102,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL084485E28488N",
+      "glo_id": "GLO_84.485_28.48833",
+      "overlap_iou": 0.7875121597415113,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9173325756036899,
+      "new_polygon_covered_fraction": 0.8476699159359954,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL085870E28360N",
+      "glo_id": "GLO_85.87029_28.35943",
+      "overlap_iou": 0.9496137947877119,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.971771890648984,
+      "new_polygon_covered_fraction": 0.9765514380585856,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL085494E28508N",
+      "glo_id": "GLO_85.49546_28.50938",
+      "overlap_iou": 0.5731338741011772,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9756432291342556,
+      "new_polygon_covered_fraction": 0.581453421171717,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL085630E28162N",
+      "glo_id": "GLO_85.63069_28.16272",
+      "overlap_iou": 0.7948106511237936,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9393470268825013,
+      "new_polygon_covered_fraction": 0.8378072206085243,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL088288E28017N",
+      "glo_id": "GLO_88.28778_28.01678",
+      "overlap_iou": 0.880947010201266,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9672232730874789,
+      "new_polygon_covered_fraction": 0.9080552233470716,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086304E28374N",
+      "glo_id": "GLO_86.3038_28.37485",
+      "overlap_iou": 0.9444550736213121,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9945954539370123,
+      "new_polygon_covered_fraction": 0.9493271034329365,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086314E28194N",
+      "glo_id": "GLO_86.31406_28.1933",
+      "overlap_iou": 0.8262972248297795,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9767285185221807,
+      "new_polygon_covered_fraction": 0.8428914939295626,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086520E28073N",
+      "glo_id": "GLO_86.52119_28.07311",
+      "overlap_iou": 0.7595641058110614,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9597879111020742,
+      "new_polygon_covered_fraction": 0.7845304881760092,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086858E27687N",
+      "glo_id": "GLO_86.85838_27.68723",
+      "overlap_iou": 0.7590218811930929,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.908203264694715,
+      "new_polygon_covered_fraction": 0.8220912522761509,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086917E27832N",
+      "glo_id": "GLO_86.91711_27.83257",
+      "overlap_iou": 0.8382110844813856,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9157504312266175,
+      "new_polygon_covered_fraction": 0.9082517384144402,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087134E28069N",
+      "glo_id": "GLO_87.13418_28.0688",
+      "overlap_iou": 0.7975065463007672,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9712288459948594,
+      "new_polygon_covered_fraction": 0.8168034454299922,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087749E27816N",
+      "glo_id": "GLO_87.74957_27.8161",
+      "overlap_iou": 0.8026673466988951,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9208824008942025,
+      "new_polygon_covered_fraction": 0.8621201472060094,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086476E27861N",
+      "glo_id": "GLO_86.47904_27.85858",
+      "overlap_iou": 0.8518248487898646,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9979325400475388,
+      "new_polygon_covered_fraction": 0.853330774802103,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086532E28185N",
+      "glo_id": "GLO_86.53169_28.1845",
+      "overlap_iou": 0.8451353465809646,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9798560406995508,
+      "new_polygon_covered_fraction": 0.8600786632786698,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087095E27829N",
+      "glo_id": "GLO_87.09526_27.829",
+      "overlap_iou": 0.806396857161445,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9827388762070393,
+      "new_polygon_covered_fraction": 0.8179825983242394,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087092E27798N",
+      "glo_id": "GLO_87.08864_27.79792",
+      "overlap_iou": 0.6617010782270207,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9893345881834524,
+      "new_polygon_covered_fraction": 0.6664551662409774,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086157E28303N",
+      "glo_id": "GLO_86.15916_28.30298",
+      "overlap_iou": 0.8916469501011817,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9578625694362118,
+      "new_polygon_covered_fraction": 0.928049247952186,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086225E28346N",
+      "glo_id": "GLO_86.22559_28.34634",
+      "overlap_iou": 0.735469900402447,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.987180748746665,
+      "new_polygon_covered_fraction": 0.7425618150216373,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086447E27946N",
+      "glo_id": "GLO_86.44838_27.94802",
+      "overlap_iou": 0.7451808659848236,
+      "second_best_iou": 0.0005981006572247733,
+      "old_polygon_covered_fraction": 0.9552599932169706,
+      "new_polygon_covered_fraction": 0.7721288274783054,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086530E28135N",
+      "glo_id": "GLO_86.53233_28.13395",
+      "overlap_iou": 0.8105555140583333,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9884992297440979,
+      "new_polygon_covered_fraction": 0.8182722058919568,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086925E27898N",
+      "glo_id": "GLO_86.92845_27.89838",
+      "overlap_iou": 0.6621186325906351,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9750753412805445,
+      "new_polygon_covered_fraction": 0.6735178748217654,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086928E27850N",
+      "glo_id": "GLO_86.9285_27.84945",
+      "overlap_iou": 0.8854752083888979,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.942072011773907,
+      "new_polygon_covered_fraction": 0.9364636421561853,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL086977E27711N",
+      "glo_id": "GLO_86.9778_27.71083",
+      "overlap_iou": 0.6488432379389848,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.7518102059241476,
+      "new_polygon_covered_fraction": 0.8257083434860842,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087563E28178N",
+      "glo_id": "GLO_87.56571_28.17861",
+      "overlap_iou": 0.8610113480323986,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9238702110390843,
+      "new_polygon_covered_fraction": 0.9267653719851959,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087636E28093N",
+      "glo_id": "GLO_87.63968_28.09329",
+      "overlap_iou": 0.7979244443896168,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.9310635179390441,
+      "new_polygon_covered_fraction": 0.8480247168127041,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087632E27729N",
+      "glo_id": "GLO_87.63282_27.72907",
+      "overlap_iou": 0.5469367296831603,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.7701598358330145,
+      "new_polygon_covered_fraction": 0.6536232758657964,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087596E27705N",
+      "glo_id": "GLO_87.59687_27.70532",
+      "overlap_iou": 0.48585086060804267,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.7085411634184474,
+      "new_polygon_covered_fraction": 0.6072035547911538,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087893E27694N",
+      "glo_id": "GLO_87.89315_27.69485",
+      "overlap_iou": 0.6267612193751193,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.7024362039950232,
+      "new_polygon_covered_fraction": 0.8533245072449187,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087945E27781N",
+      "glo_id": "GLO_87.94571_27.78097",
+      "overlap_iou": 0.6267437329433602,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.7967818633560575,
+      "new_polygon_covered_fraction": 0.7459904046461658,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    },
+    {
+      "icimod_id": "GL087934E27790N",
+      "glo_id": "GLO_87.93418_27.79022",
+      "overlap_iou": 0.819052623560533,
+      "second_best_iou": 0.0,
+      "old_polygon_covered_fraction": 0.8589160308736988,
+      "new_polygon_covered_fraction": 0.9463740818827578,
+      "matching_bridge": "retained exact ICIMOD ID in Hi-MAG 2015 -> overlap with GLO 2024",
+      "review_status": "automated geometric candidate; not reviewed by a domain specialist"
+    }
+  ],
+  "zip_sha256": "c951f53c370e4792fd4b94c9560f396f2be002ac847a1ae1b089dded27eebd75"
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "fold": 0,
+    "used_features": [
+      "log_area",
+      "elevation_m"
+    ],
+    "rules": "|--- log_area <= -0.644125\n|   |--- class: 0\n|--- log_area >  -0.644125\n|   |--- elevation_m <= 5130.095703\n|   |   |--- class: 1\n|   |--- elevation_m >  5130.095703\n|   |   |--- class: 0\n",
+    "leaves": 3
+  },
+  {
+    "fold": 1,
+    "used_features": [
+      "log_area",
+      "elevation_m",
+      "warm_temp_c"
+    ],
+    "rules": "|--- log_area <= -0.282935\n|   |--- warm_temp_c <= 5.670006\n|   |   |--- class: 0\n|   |--- warm_temp_c >  5.670006\n|   |   |--- class: 0\n|--- log_area >  -0.282935\n|   |--- elevation_m <= 5110.111572\n|   |   |--- class: 1\n|   |--- elevation_m >  5110.111572\n|   |   |--- class: 0\n",
+    "leaves": 4
+  },
+  {
+    "fold": 2,
+    "used_features": [
+      "log_area",
+      "elevation_m",
+      "warm_temp_c"
+    ],
+    "rules": "|--- log_area <= 0.663614\n|   |--- warm_temp_c <= 0.800917\n|   |   |--- class: 1\n|   |--- warm_temp_c >  0.800917\n|   |   |--- elevation_m <= 5043.484863\n|   |   |   |--- class: 0\n|   |   |--- elevation_m >  5043.484863\n|   |   |   |--- class: 0\n|--- log_area >  0.663614\n|   |--- class: 1\n",
+    "leaves": 4
+  }
+]

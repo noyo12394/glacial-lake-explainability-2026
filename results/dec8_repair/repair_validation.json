@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-08",
+  "status": "complete",
+  "tests": {
+    "javascript_syntax": "passed",
+    "python_syntax": "passed",
+    "record_gate_regressions": 15,
+    "archive_fixture_processor": "passed",
+    "changed_prediction_fixture_rejected": true,
+    "model_functions_unchanged_except_sampling_parameter": true,
+    "all_cloud_exports_validated": true,
+    "independent_metric_recomputation": "passed for all 21 runs",
+    "independent_summary_statistics": "passed",
+    "dot_plot_visually_inspected": true,
+    "original_dec9_extension_files_unchanged": true,
+    "original_report_unchanged": true
+  },
+  "new_earth_engine_fits": "Base run plus all 20 registered seed runs completed with three spatial folds each",
+  "new_variant_results": true,
+  "earlier_failure_cause": "Not established. Earlier independent aggregates conflict; test the replacement record-based gate before claiming reproduction.",
+  "cloud_blocker": null,
+  "script_sha256": "31dd8c351e69e2a056be790aaff507d17d56a5e6f14c94b0d34a414e52ddf1a6",
+  "browser_script": "users/noyonica123chatterjee/SolidGrids_India_250m/dec8_seed_variability_repaired",
+  "cloud_base_gate": {
+    "passed": true,
+    "sampling_seed": 20261110,
+    "n": 891,
+    "listed": 32,
+    "listed_found": 17,
+    "forest_flags": 62,
+    "flags_reproduced": 48,
+    "flags_missed": 14,
+    "flags_extra": 18,
+    "forest_confusion": [
+      [
+        814,
+        45
+      ],
+      [
+        15,
+        17
+      ]
+    ],
+    "surrogate_confusion": [
+      [
+        811,
+        18
+      ],
+      [
+        14,
+        48
+      ]
+    ],
+    "forest_prediction_mismatches_vs_base": 0,
+    "missing_ids": [],
+    "mismatch_ids_vs_base": [],
+    "errors": [],
+    "fold_n": [
+      293,
+      304,
+      294
+    ],
+    "fold_listed": [
+      11,
+      11,
+      10
+    ]
+  },
+  "variants_completed": 20,
+  "exports_downloaded": 21,
+  "surrogate_passes": 2,
+  "cart7_beats_area_cart": 7,
+  "stump_ba_ge_forest": 18,
+  "cloud_final_console": "DONE: 21 validated CSV export tasks created. Start these tasks in Tasks.",
+  "export_tasks_completed_and_downloaded": 21
+}

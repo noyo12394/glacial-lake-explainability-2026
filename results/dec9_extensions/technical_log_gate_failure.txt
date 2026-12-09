@@ -1,0 +1,42 @@
+2026-12-03 America/New_York: resumed after the user unlocked the Mac.
+
+Task A remains DONE. Its outputs and validated source snapshots were preserved.
+
+Task B: STOPPED AT THE REPRODUCTION GATE.
+Transferred the ready 36,684-byte JS through a temporary local plain-text view.
+Saved a NEW Earth Engine script:
+users/noyonica123chatterjee/SolidGrids_India_250m/dec9_seed_variability
+Clicked Run once. Did not edit or execute the archived original script.
+
+Observed Console output:
+Reproduction gate running. No variants have been created.
+REPRODUCTION_GATE_JSON
+{"n":752,"listed":22,"listed_found":18,"forest_flags":55,"flags_reproduced":48,"flags_missed":14,"flags_extra":18,"prediction_mismatches":367,"training_ids_equal":true,"fold_n":[293,304,294],"fold_listed":[11,11,10],"passed":false}
+STOP: reproduction gate failed. No variants or exports created.
+
+Expected: 891 lakes, 32 listed, 17 listed found, 62 forest flags, 48 surrogate
+reproductions, 14 misses, 18 extras, and zero archived-prediction mismatches.
+The observed top-level totals conflict with the reported fold counts and with
+other reported confusion counts. Preserved the raw result as returned. Did not
+reconcile, reinterpret, replace, or silently repair these values.
+
+No variants ran, no export tasks were created, and no reproduction rerun was
+attempted after failure. No runs_metrics.csv, runs_summary.csv, per-run outputs
+or run dot plot was produced. No settings, sample seeds or pass marks changed.
+
+The newly available Google Drive connector was checked read-only for GLO2024;
+the search returned no results. No Drive files or sharing settings were changed.
+
+Exact diagnostic question retained:
+Why did the original-construction gate return n=752 and listed=22 while its
+fold sizes sum to 891 and fold listed counts sum to 32, report forest_flags=55
+while reproduced+missed=62, and report 367 prediction mismatches despite exact
+training-ID agreement? The fixed model and sampling seeds are 20261110. The
+original seven features, validity-before-eligibility order, ERA5-cell exclusion,
+basin sampling and model settings were retained. The exact new script and raw
+gate output are saved. No variant should run and no gate should be bypassed.
+
+The earlier technical_log.txt and RUN_INSTRUCTIONS.txt describe the state before
+this resumed execution. This failure log and reproduction_gate_observed.json
+supersede their pending-gate status. Do not run the earlier manual instructions
+to retry or proceed past this failure without an explicit new instruction.

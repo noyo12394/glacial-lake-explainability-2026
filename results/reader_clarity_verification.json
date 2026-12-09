@@ -1,0 +1,57 @@
+{
+  "revision_date": "2026-12-01",
+  "report_pages": 8,
+  "figures": 5,
+  "tables": 7,
+  "requested_fixes_applied": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "abstract_numbers": [
+    "891",
+    "32",
+    "62",
+    "17"
+  ],
+  "training_listed_counts": [
+    {
+      "round": 1,
+      "before": 21,
+      "excluded": 4,
+      "trained": 17
+    },
+    {
+      "round": 2,
+      "before": 21,
+      "excluded": 4,
+      "trained": 17
+    },
+    {
+      "round": 3,
+      "before": 22,
+      "excluded": 4,
+      "trained": 18
+    }
+  ],
+  "inspection_counts": {
+    "forest": 62,
+    "CART_classifier": 164,
+    "listed_found_by_each": 17
+  },
+  "two_859_agreement_sets_differ": true,
+  "paired_years_surrogate_target": "seven-input forest fitted on 875 lakes, not the growth forest",
+  "Lake_A_area_km2": 0.119,
+  "applicable_surrogate_cutoff_km2_rounded": 0.274,
+  "CART_and_surrogate_defined_before_table_1": true,
+  "all_pages_rendered_and_visually_reviewed": true,
+  "independent_scientific_verification": "passed against archived frozen data",
+  "model_predictions_changed": false,
+  "report_sha256": "a0eccd40dd5623df30a09bd07f44644cc7c7be31167aea716228ab67c8f841e3"
+}

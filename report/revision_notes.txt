@@ -1,0 +1,42 @@
+Report revision record — November 28, 2026
+
+Evidence recovered from the earlier project chat, “Set realistic next steps”:
+• November 11 critique transmitted by Ojaswi: fixed pass marks, explicit hypothesis rejection criteria, stakeholder and decision wording, unmatched-lake explanation, robustness tests, and Data → Model → Stakeholder → Decision pipeline.
+• User PDF annotations: introduce the GLOF background before the project; explain “foil” and hypothesis language; identify what was obtained from each dataset and how to interpret it.
+• The original professor-feedback screenshot was stored at a temporary path that is no longer available. This revision uses the saved text record and does not reconstruct or quote Professor Parv's exact words.
+
+Changes in the eight-page report:
+1. Added GLOF and moraine background with a labeled conceptual diagram and a primary research reference.
+2. Defined trees, Random Forest voting, surrogate, foil, cohort, spatial fold, and leaf in context.
+3. Added the data/model/explanations/researcher/inspection pipeline.
+4. Rebuilt the seven-input table with source, observation period, native grid scale, spatial extraction, units, and interpretation limits. Corrected snow observations to May-November.
+5. Explained inventory ID matching versus spatial extraction from raster grids, with one real lake-row example.
+6. Added adjacent, explicitly labeled count diagrams: forest versus historical list and surrogate versus forest. Counts are generated from the independently checked results.
+7. Added concise hypothesis/status and explanation-method tables. Preserved matched model comparisons, the real two-lake case, growth and robustness results.
+8. Shortened the main-text debugging account, preserving all raw evidence and the full diagnosis in the package.
+9. Preserved the failed faithfulness result, unresolved crosswalks, historical/current date mismatch, unlisted-label limitations, and H3 as unassessed.
+10. Removed draft wording from running footers.
+
+Five figures and seven tables appear in the main report. Computational results are unchanged by this revision.
+
+
+December 1, 2026: revision for a reader with no background
+1. Introduced Nepal in the abstract and Section 1, naming its Koshi, Gandaki and Karnali river systems and their transboundary catchments.
+2. Standardized the report and explanatory diagrams on surrogate, listed lakes, and flag fidelity. Defined the official ICIMOD list once without introducing another class abbreviation.
+3. Removed reconciled from the report; Section 11 explains the earlier conflicting runs in plain language.
+4. Reduced the abstract to four numerical figures: 891, 32, 62, and 17.
+5. Led results with the inspection workload: the forest flags 62 lakes and the CART classifier 164; each finds 17 listed lakes. The comparison tables now show total inspection counts.
+6. Collected label-safety and causality caveats in Section 12 rather than repeating them throughout the results.
+7. Explained why the baseline accuracy and surrogate overall fidelity both equal 96.4 percent: equal numerators but different reference answers and agreeing cases.
+8. Compared Lake A's 0.119 square kilometers with its applicable round-3 surrogate cutoff of about 0.274. The text states that this surrogate misses the forest's flag.
+9. Verified that climate-cell removal excludes four listed candidates in every round, clarified that the paired-years fidelity row targets the seven-input forest rather than the growth forest, and placed definitions before Table 1.
+
+The report has eight pages, five figures and seven tables. Model predictions and primary records are unchanged.
+
+
+December 1, 2026: restore the domain benchmark and disagreements
+1. Restored an explicit statement of what the model should learn from ICIMOD's screening logic. Added Table 8 mapping size, growth, dam, glacier and surrounding-slope criteria to available measurements and use by the surrogate, input shuffling, and two-lake comparison. Distinguished the separate growth experiment from the base explanation analyses.
+2. Renamed Section 7.4 to Where the methods disagree. Named forest reliance on elevation/slope omitted by the surrogate, the round-2 precipitation rule versus its smaller global shuffling effect, and Lake A's local output disagreement. Explained the methods' differing scopes and the surrogate's approximation error.
+3. Verified the exact exported round-3 tree: its small-area branch is a terminal unflagged leaf; the temperature test is only on the larger-area branch. Added this placement explicitly to the Lake A explanation.
+
+The report remains eight pages with five figures and eight tables. Previous reader-clarity edits are retained. Predictions and model scores are unchanged.

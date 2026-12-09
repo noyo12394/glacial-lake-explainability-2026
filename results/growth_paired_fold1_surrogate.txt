@@ -1,0 +1,10 @@
+|--- log_area <= 0.010632
+|   |--- log_area <= -1.157163
+|   |   |--- class: 0
+|   |--- log_area >  -1.157163
+|   |   |--- elevation_m <= 5107.012695
+|   |   |   |--- class: 1
+|   |   |--- elevation_m >  5107.012695
+|   |   |   |--- class: 0
+|--- log_area >  0.010632
+|   |--- class: 1
